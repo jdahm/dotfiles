@@ -41,6 +41,13 @@ Then finish by hand:
    	email = you@work.example
    ```
    Add the work email to `~/.config/git/allowed_signers` too.
+   jj can't match on remotes, so it needs the work repo folders listed in `~/.config/jj/conf.d/work.toml`. It matches whole folders, so list each worktree folder too:
+   ```toml
+   --when.repositories = ["~/work-repo", "~/work-repo-review"]
+
+   [user]
+   email = "you@work.example"
+   ```
 5. In Rex, set the terminal font to JetBrainsMono Nerd Font (Settings › Terminal › Typography). Rex keeps it in the app, not in a file.
 
 ## Where tools come from
