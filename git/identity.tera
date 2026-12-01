@@ -1,0 +1,16 @@
+# Rendered by mise from git/identity.tera. Edit the template, not this file.
+# Change the answers with `mise vars prompt`.
+[user]
+	name = {{ vars.git_name }}
+	email = {{ vars.git_email }}
+	signingkey = {{ vars.git_signing_key }}
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers

@@ -87,8 +87,13 @@
     up = town up
     continue = town continue
 
+# Name, personal email and commit signing, written by mise from identity.tera
 [include]
 	path = "~/.config/git/identity"
+# Settings for this machine only, like a work email. Not in this repo, and
+# git skips it when the file is missing. Keep it after identity so it wins.
+[include]
+	path = "~/.config/git/local"
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f

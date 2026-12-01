@@ -10,10 +10,11 @@ On macOS, install [Homebrew](https://brew.sh).
 
 ```sh
 curl -fsSL https://mise.run | sh
-~/.local/bin/mise bootstrap --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise
+~/.local/bin/mise bootstrap --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise --prompt-vars
 ```
 
 This clones the repo to `~/dotfiles` and links `~/.config/mise` to `~/dotfiles/mise`.
+`--prompt-vars` asks once for your git name, personal email and signing key, for `~/.config/git/identity`. Change them later with `mise vars prompt`.
 Later, run `mise bootstrap` again after changing the config. It's safe to repeat. It:
 
 - links the config files into `~` and `~/.config` (the `[dotfiles]` list in `mise/config.toml`)
@@ -24,13 +25,23 @@ Then finish by hand:
 
 1. On macOS, install the apps and remaining formulae: `brew bundle --global`. If it stops at rexdiff, run `brew trust rednafi/rexdiff` and run it again. Then run `rexdiff install`, which writes `~/.config/rex/rexdiff_toggle.lua`.
 2. Build Helix: `helix/install.sh`. It builds a pinned commit from source.
-3. Add your git name and email to `~/.config/git/identity`, which `git/config` includes:
-   ```ini
-   [user]
-   	name = Your Name
-   	email = you@example.com
+3. Add your signing key to `~/.config/git/allowed_signers`, so git can check signed commits:
    ```
-4. In Rex, set the terminal font to JetBrainsMono Nerd Font (Settings › Terminal › Typography). Rex keeps it in the app, not in a file.
+   you@example.com namespaces="git" ssh-ed25519 AAAA…
+   ```
+4. On a work machine, use the work email in work repos. `git/config` includes `~/.config/git/local` if it exists, so write that file and the one it points to:
+   ```ini
+   # ~/.config/git/local
+   [includeIf "hasconfig:remote.*.url:git@github.com:your-org/**"]
+   	path = ~/.config/git/work
+   ```
+   ```ini
+   # ~/.config/git/work
+   [user]
+   	email = you@work.example
+   ```
+   Add the work email to `~/.config/git/allowed_signers` too.
+5. In Rex, set the terminal font to JetBrainsMono Nerd Font (Settings › Terminal › Typography). Rex keeps it in the app, not in a file.
 
 ## Where tools come from
 

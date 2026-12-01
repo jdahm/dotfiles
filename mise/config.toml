@@ -67,6 +67,21 @@ env_file = ".env"
 go_set_gobin = false
 go_set_goroot = true
 
+# Answers for the git identity template. `mise bootstrap --prompt-vars` or
+# `mise vars prompt` asks for them once and saves them outside this repo, in
+# ~/.local/state/mise/vars.toml.
+[vars.git_name]
+prompt = "Git author name"
+default = "Johann Dahm"
+
+[vars.git_email]
+prompt = "Personal git email"
+required = "Run `mise vars prompt` to set git_email"
+
+[vars.git_signing_key]
+prompt = "SSH key for signing commits"
+default = "~/.ssh/id_ed25519.pub"
+
 # Config files to link into place, with `mise dot apply`. Sources are relative
 # to this file. mise's own config isn't here: `mise bootstrap --config-dir mise`
 # links ~/.config/mise to this folder.
@@ -84,6 +99,7 @@ go_set_goroot = true
 "~/.config/atuin/config.toml" = "../atuin/config.toml"
 "~/.config/git/config" = "../git/config"
 "~/.config/git/ignore" = "../git/ignore"
+"~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
 
 # macOS only
 "~/.Brewfile" = { source = "../homebrew/Brewfile", variants = [{ os = "macos" }] }
