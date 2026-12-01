@@ -77,6 +77,5 @@ The top level only holds the docs.
 | `zed/` | `~/.config/zed/` (macOS only) |
 | `gnupg/` | `~/.gnupg/gpg-agent.conf` (macOS only) |
 | `rex/` | `~/.config/rex/init.lua` and `rexdiff.lua` (macOS only) |
-| `emacs/` | not linked |
 
 Machine-specific fish config goes in `~/.config/fish/local.fish`, which `config.fish` sources if it exists.
