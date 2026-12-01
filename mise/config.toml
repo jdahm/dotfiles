@@ -67,7 +67,7 @@ env_file = ".env"
 go_set_gobin = false
 go_set_goroot = true
 
-# Answers for the git identity template. `mise bootstrap --prompt-vars` or
+# Answers for the git and jj identity templates. `mise bootstrap --prompt-vars` or
 # `mise vars prompt` asks for them once and saves them outside this repo, in
 # ~/.local/state/mise/vars.toml.
 [vars.git_name]
@@ -88,7 +88,6 @@ default = "~/.ssh/id_ed25519.pub"
 [dotfiles]
 "~/.config/helix/config.toml" = "../helix/config.toml"
 "~/.config/helix/languages.toml" = "../helix/languages.toml"
-"~/.config/jj/config.toml" = "../jj/config.toml"
 "~/.config/starship.toml" = "../starship/starship.toml"
 "~/.vimrc" = "../vim/vimrc"
 "~/.ideavimrc" = "../ideavim/ideavimrc"
@@ -100,6 +99,7 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/git/config" = "../git/config"
 "~/.config/git/ignore" = "../git/ignore"
 "~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
+"~/.config/jj/config.toml" = { source = "../jj/config.toml.tera", mode = "template" }
 
 # macOS only
 "~/.Brewfile" = { source = "../homebrew/Brewfile", variants = [{ os = "macos" }] }

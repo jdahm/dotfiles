@@ -14,7 +14,7 @@ curl -fsSL https://mise.run | sh
 ```
 
 This clones the repo to `~/dotfiles` and links `~/.config/mise` to `~/dotfiles/mise`.
-`--prompt-vars` asks once for your git name, personal email and signing key, for `~/.config/git/identity`. Change them later with `mise vars prompt`.
+`--prompt-vars` asks once for your git name, personal email and signing key, for `~/.config/git/identity` and `~/.config/jj/config.toml`. Change them later with `mise vars prompt`.
 Later, run `mise bootstrap` again after changing the config. It's safe to repeat. It:
 
 - links the config files into `~` and `~/.config` (the `[dotfiles]` list in `mise/config.toml`)
@@ -70,7 +70,7 @@ The top level only holds the docs.
 | `mise/` | `~/.config/mise/` (the whole folder) |
 | `starship/` | `~/.config/starship.toml` |
 | `atuin/` | `~/.config/atuin/config.toml` |
-| `jj/` | `~/.config/jj/config.toml` |
+| `jj/` | `~/.config/jj/config.toml` (rendered from a template) |
 | `vim/`, `ideavim/` | `~/.vimrc`, `~/.ideavimrc` |
 | `homebrew/` | `~/.Brewfile` (macOS only) |
 | `ghostty/` | `~/.config/ghostty/config` (macOS only) |

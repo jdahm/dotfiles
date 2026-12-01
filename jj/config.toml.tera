@@ -1,5 +1,7 @@
 #:schema https://jj-vcs.github.io/jj/latest/config-schema.json
+# Rendered by mise from jj/config.toml.tera, with the same answers as
+# git/identity.tera. Edit the template, not this file.
 
 [user]
-name = "Johann Dahm"
-email = "johann.dahm@gmail.com"
+name = "{{ vars.git_name }}"
+email = "{{ vars.git_email }}"
