@@ -6,9 +6,10 @@
 shell.nix
 .experiments/
 .idea/
-.claude/
+.claude/settings.local.json
 .venv/
 .mise.local.toml
+mise.local.toml
 .env
 git-town.toml
 .zed/
