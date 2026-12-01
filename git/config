@@ -4,44 +4,45 @@
 [init]
 	defaultBranch = "main"
 
+[core]
+	pager = delta
+
 [interactive]
 	diffFilter = "delta --color-only"
+
+# Show the original lines in conflicts too, not just both sides
+[merge]
+	conflictStyle = zdiff3
+
+[diff]
+	algorithm = histogram
+
+# Remember how I resolved a conflict and reuse it when the same one comes back,
+# like when git town sync rebases a stack of branches
+[rerere]
+	enabled = true
 
 [pull]
 	rebase = "merges"
 
 [push]
-	default = "simple"
 	autoSetupRemote = true
 
-[color]
-	branch = auto
-	diff = auto
-	status = auto
-	showbranch = auto
-	ui = true
-
-[url "git://gist.github.com/"]
-	insteadOf = "gist:"
-
+# Use SSH for GitHub, including https:// URLs, so private repos clone with my
+# SSH key. gist:, gst: and github: are short forms, like github:owner/repo.
 [url "git@gist.github.com:"]
+	insteadOf = "gist:"
 	insteadOf = "gst:"
-	pushInsteadOf = "gist:"
 
 [url "git@github.com:"]
 	insteadOf = https://github.com/
-
-[url "git://github.com/"]
 	insteadOf = "github:"
-
-[url "git@github.com:github"]
-	insteadOf = "github:github"
 
 [alias]
 	st = status -s
 	br = branch
 	cm = commit
-	co = checkout
+	co = switch
 	re = restore
 	sw = switch
 	dif = diff
@@ -51,7 +52,7 @@
 	amend = commit --amend
 	authors-list = shortlog -e -s -n
 	authors-count = shortlog -s -n
-	cob = checkout -b
+	cob = switch -c
 	smartlog = log --graph --pretty=format:'commit: %C(bold red)%h%Creset %C(red)<%H>%Creset %C(bold magenta)%d %Creset%ndate: %C(bold yellow)%cd %Creset%C(yellow)%cr%Creset%nauthor: %C(bold blue)%an%Creset %C(blue)<%ae>%Creset%n%C(cyan)%s%n%Creset'
 	sl = !git smartlog
 	me = !git smartlog --author='Johann Dahm'
@@ -60,32 +61,32 @@
 	ls = log --oneline
 	nuke = reset --hard
 	purge = clean -fd
-	revertfile = "checkout --"
-	unstage = "reset HEAD --"
+	revertfile = "restore --"
+	unstage = "restore --staged --"
 	trim = "!f() { git branch | grep -v "main" | grep -v "master" | grep -v "^*" | xargs git branch -D; git remote prune origin; }; f"
 	uncommit = reset --soft HEAD^
 	# Syntax-aware diffs with difftastic, next to the usual git diff
 	dft = -c diff.external=difft diff
 	dlog = -c diff.external=difft log -p --ext-diff
 	dshow = -c diff.external=difft show --ext-diff
-    append = town append
-    compress = town compress
-    contribute = town contribute
-    diff-parent = town diff-parent
-    down = town down
-    hack = town hack
-    delete = town delete
-    observe = town observe
-    park = town park
-    prepend = town prepend
-    propose = town propose
-    rename = town rename
-    repo = town repo
-    set-parent = town set-parent
-    ship = town ship
-    sync = town sync
-    up = town up
-    continue = town continue
+	append = town append
+	compress = town compress
+	contribute = town contribute
+	diff-parent = town diff-parent
+	down = town down
+	hack = town hack
+	delete = town delete
+	observe = town observe
+	park = town park
+	prepend = town prepend
+	propose = town propose
+	rename = town rename
+	repo = town repo
+	set-parent = town set-parent
+	ship = town ship
+	sync = town sync
+	up = town up
+	continue = town continue
 
 # Name, personal email and commit signing, written by mise from identity.tera
 [include]
