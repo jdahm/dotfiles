@@ -7,7 +7,7 @@ end
 # --path changes PATH for this session only, instead of saving to the universal
 # fish_user_paths, so removing a line here removes the folder from PATH.
 # fish_add_path skips folders that don't exist.
-fish_add_path --path $HOME/.local/bin $HOME/.amp/bin $HOME/.cargo/bin $HOME/go/bin /usr/local/bin
+fish_add_path --path $HOME/.local/bin $HOME/.cargo/bin $HOME/go/bin /usr/local/bin
 if set -q HOMEBREW_PREFIX
     # libpq is keg-only, so its psql and pg_dump aren't linked into the brew prefix
     fish_add_path --path $HOMEBREW_PREFIX/opt/libpq/bin
