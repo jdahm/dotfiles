@@ -54,6 +54,7 @@ The top level only holds the installer, its config and the docs.
 | Folder | Linked to |
 |---|---|
 | `fish/` | `~/.config/fish/` |
+| `zsh/` | `~/.zprofile` |
 | `git/` | `~/.config/git/` |
 | `helix/` | `~/.config/helix/config.toml` and `languages.toml` (and `install.sh` builds Helix) |
 | `mise/` | `~/.config/mise/config.toml` |
