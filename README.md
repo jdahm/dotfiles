@@ -1,7 +1,7 @@
 # dotfiles
 
 My config for fish, git, Helix, Zed, Ghostty and friends, for macOS and Linux.
-[dotbot](https://github.com/anishathalye/dotbot) links the files into place and runs the tool installers.
+[mise](https://mise.jdx.dev) links the files into place and installs the tools.
 
 ## Setup
 
@@ -9,17 +9,16 @@ On Linux, install git, curl, fish and a C compiler first (`apt install git curl 
 On macOS, install [Homebrew](https://brew.sh).
 
 ```sh
-git clone git@github.com:jdahm/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install
+curl -fsSL https://mise.run | sh
+~/.local/bin/mise bootstrap --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise
 ```
 
-`./install` is safe to run again. It:
+This clones the repo to `~/dotfiles` and links `~/.config/mise` to `~/dotfiles/mise`.
+Later, run `mise bootstrap` again after changing the config. It's safe to repeat. It:
 
-- links the config files into `~` and `~/.config` (see `install.conf.yaml`)
-- installs rustup, uv and mise with their own installers
+- links the config files into `~` and `~/.config` (the `[dotfiles]` list in `mise/config.toml`)
 - installs the command-line tools listed in `mise/config.toml`
-- installs Harlequin and Ansible with uv
+- runs the `bootstrap` task in `mise/config.toml`, which installs Claude Code, rustup, uv, Harlequin and Ansible
 
 Then finish by hand:
 
@@ -38,7 +37,7 @@ Then finish by hand:
 | Source | What | Update with |
 |---|---|---|
 | `mise/config.toml` | most command-line tools (go, node, gh, jq, kubectl, …) | `mise upgrade` |
-| Their own installers, in `install.conf.yaml` | rustup, uv, mise, Claude Code | `rustup update`, `uv self update`, `mise self-update`, `claude update` |
+| Their own installers, in the `bootstrap` task in `mise/config.toml` | rustup, uv, mise, Claude Code | `rustup update`, `uv self update`, `mise self-update`, `claude update` |
 | uv | Harlequin, Ansible | `uv tool upgrade --all` |
 | `homebrew/Brewfile` (macOS only) | apps, fonts, and a few formulae like git, fish and libpq | `brew bundle --global` |
 | `helix/install.sh` | Helix, built from source | change the commit in the script and rerun it |
@@ -49,7 +48,7 @@ Tools I don't install by default, but might want again, are in `extra-tools.md`.
 ## Files
 
 Each app has its own folder, and each file keeps the name it has where it's linked.
-The top level only holds the installer, its config and the docs.
+The top level only holds the docs.
 
 | Folder | Linked to |
 |---|---|
@@ -57,7 +56,7 @@ The top level only holds the installer, its config and the docs.
 | `zsh/` | `~/.zprofile` |
 | `git/` | `~/.config/git/` |
 | `helix/` | `~/.config/helix/config.toml` and `languages.toml` (and `install.sh` builds Helix) |
-| `mise/` | `~/.config/mise/config.toml` |
+| `mise/` | `~/.config/mise/` (the whole folder) |
 | `starship/` | `~/.config/starship.toml` |
 | `atuin/` | `~/.config/atuin/config.toml` |
 | `jj/` | `~/.config/jj/config.toml` |

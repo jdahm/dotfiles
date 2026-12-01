@@ -66,3 +66,44 @@ env_file = ".env"
 # Use the compiler version specified by mise.
 go_set_gobin = false
 go_set_goroot = true
+
+# Config files to link into place, with `mise dot apply`. Sources are relative
+# to this file. mise's own config isn't here: `mise bootstrap --config-dir mise`
+# links ~/.config/mise to this folder.
+[dotfiles]
+"~/.config/helix/config.toml" = "../helix/config.toml"
+"~/.config/helix/languages.toml" = "../helix/languages.toml"
+"~/.config/jj/config.toml" = "../jj/config.toml"
+"~/.config/starship.toml" = "../starship/starship.toml"
+"~/.vimrc" = "../vim/vimrc"
+"~/.ideavimrc" = "../ideavim/ideavimrc"
+"~/.config/fish/config.fish" = "../fish/config.fish"
+"~/.config/fish/functions/lsbr.fish" = "../fish/functions/lsbr.fish"
+"~/.config/fish/functions/y.fish" = "../fish/functions/y.fish"
+"~/.zprofile" = "../zsh/zprofile"
+"~/.config/atuin/config.toml" = "../atuin/config.toml"
+"~/.config/git/config" = "../git/config"
+"~/.config/git/ignore" = "../git/ignore"
+
+# macOS only
+"~/.Brewfile" = { source = "../homebrew/Brewfile", variants = [{ os = "macos" }] }
+"~/.config/ghostty/config" = { source = "../ghostty/config", variants = [{ os = "macos" }] }
+"~/.config/zed/keymap.json" = { source = "../zed/keymap.json", variants = [{ os = "macos" }] }
+"~/.config/zed/settings.json" = { source = "../zed/settings.json", variants = [{ os = "macos" }] }
+"~/.gnupg/gpg-agent.conf" = { source = "../gnupg/gpg-agent.conf", variants = [{ os = "macos" }] }
+"~/.config/rex/init.lua" = { source = "../rex/init.lua", variants = [{ os = "macos" }] }
+"~/.config/rex/rexdiff.lua" = { source = "../rex/rexdiff.lua", variants = [{ os = "macos" }] }
+
+# Tools with their own installers, so they work the same on macOS and Linux.
+# `mise bootstrap` runs this task last, every time, so each step skips tools
+# that are already installed. Update them with claude update, rustup update,
+# uv self update and uv tool upgrade --all.
+[tasks.bootstrap]
+run = [
+  "test -x ~/.local/bin/claude || curl -fsSL https://claude.ai/install.sh | bash",
+  "test -x ~/.cargo/bin/rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path",
+  "~/.cargo/bin/rustup component add rust-analyzer",
+  "test -x ~/.local/bin/uv || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh",
+  "~/.local/bin/uv tool install 'harlequin[postgres]'",
+  "~/.local/bin/uv tool install ansible --with-executables-from ansible-core",
+]
