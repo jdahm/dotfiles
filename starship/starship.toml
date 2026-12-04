@@ -1,18 +1,20 @@
 # Only the modules listed here run, which keeps the prompt fast in big repos.
 # $username and $hostname only show over SSH. fish hides the right prompt
 # when the command you're typing reaches it.
-format = "$username$hostname$directory$git_branch$git_state$git_status$character"
+format = "$username$hostname$directory$git_branch$git_state$git_status$line_break$character"
 right_format = "$kubernetes$aws$cmd_duration$jobs"
-# git status in a big repo like ElastiCore can pass the default 500 ms on a cold cache
-command_timeout = 1000
+# git status in a big repo like ElastiCore can take over a second on a cold cache
+command_timeout = 3000
 
 [character]
 success_symbol = "[❯](magenta)"
 error_symbol = "[❯](red)"
 
 [directory]
-truncation_length = 4
+truncation_length = 2
 truncate_to_repo = false
+# Shorten parent folders to one letter, e.g. ~/p/f/b/baz/qux
+fish_style_pwd_dir_length = 1
 
 [git_branch]
 format = "[$branch]($style) "
