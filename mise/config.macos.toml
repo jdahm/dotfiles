@@ -38,6 +38,7 @@
 "~/.config/zed/keymap.json" = "../zed/keymap.json"
 "~/.config/zed/settings.json" = "../zed/settings.json"
 "~/.gnupg/gpg-agent.conf" = "../gnupg/gpg-agent.conf"
+"~/.config/git/macos" = "../git/macos"
 "~/.config/rex/init.lua" = "../rex/init.lua"
 "~/.config/rex/rexdiff.lua" = "../rex/rexdiff.lua"
 

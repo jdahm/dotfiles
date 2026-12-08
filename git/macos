@@ -1,0 +1,4 @@
+# Linked on macOS only. Like diff3, but moves lines both sides share out of
+# the conflict markers. Needs git 2.35 or newer.
+[merge]
+	conflictStyle = zdiff3

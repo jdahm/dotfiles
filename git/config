@@ -14,9 +14,10 @@
 [delta]
 	navigate = true
 
-# Show the original lines in conflicts too, not just both sides
+# Show the original lines in conflicts too, not just both sides. macOS
+# switches this to zdiff3 in git/macos; Ubuntu 22.04's git is too old for it.
 [merge]
-	conflictStyle = zdiff3
+	conflictStyle = diff3
 
 [diff]
 	algorithm = histogram
@@ -65,6 +66,9 @@
 
 [include]
 	path = "~/.config/git/identity"
+# Only linked on macOS, where Homebrew's git is new enough for its settings
+[include]
+	path = "~/.config/git/macos"
 # Settings for this machine only, like a work email. Not in this repo, and
 # git skips it when the file is missing. Keep it after identity so it wins.
 [include]
