@@ -36,7 +36,6 @@ hyperfine = "latest"
 tealdeer = "latest"
 yazi = "latest"
 difftastic = "latest"
-atuin = "latest"
 
 # Coding agents
 pi = "latest"
@@ -103,7 +102,6 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/fish/config.fish" = "../fish/config.fish"
 "~/.config/fish/functions" = { source = "../fish/functions", mode = "symlink-each" }
 "~/.zprofile" = "../zsh/zprofile"
-"~/.config/atuin/config.toml" = "../atuin/config.toml"
 "~/.config/ripgrep/config" = "../ripgrep/config"
 "~/.config/tealdeer/config.toml" = "../tealdeer/config.toml"
 "~/.kube/kubie.yaml" = "../kube/kubie.yaml"

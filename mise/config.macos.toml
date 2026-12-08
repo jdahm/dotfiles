@@ -32,8 +32,14 @@
 "brew-cask:openvpn-connect" = "latest"
 "brew-cask:spotify" = "latest"
 
+# Shell history. Not on Linux: its build needs a newer glibc than Ubuntu 22.04
+# has, and without sync its history stays on one machine anyway.
+[tools]
+atuin = "latest"
+
 # Files to link, relative to this file
 [dotfiles]
+"~/.config/atuin/config.toml" = "../atuin/config.toml"
 "~/.config/ghostty/config" = "../ghostty/config"
 "~/.config/zed/keymap.json" = "../zed/keymap.json"
 "~/.config/zed/settings.json" = "../zed/settings.json"
