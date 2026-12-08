@@ -99,6 +99,7 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.ideavimrc" = "../ideavim/ideavimrc"
 "~/.config/fish/config.fish" = "../fish/config.fish"
 "~/.config/fish/functions" = { source = "../fish/functions", mode = "symlink-each" }
+"~/.config/fish/completions" = { source = "../fish/completions", mode = "symlink-each" }
 "~/.zprofile" = "../zsh/zprofile"
 "~/.config/ripgrep/config" = "../ripgrep/config"
 "~/.config/tealdeer/config.toml" = "../tealdeer/config.toml"
