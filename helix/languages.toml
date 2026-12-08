@@ -19,3 +19,8 @@ code-actions-on-save = ["source.organizeImports", "source.fixAll"]
 [[language]]
 name = "toml"
 auto-format = true
+
+# Wrap long prose lines on screen at the 90-column text width, without changing the file.
+[[language]]
+name = "markdown"
+soft-wrap = { enable = true, wrap-at-text-width = true }

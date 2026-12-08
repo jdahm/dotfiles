@@ -1,8 +1,25 @@
-theme = "autumn"
+# Helix picks dark or light from what the terminal reports.
+[theme]
+dark = "kanagawa"
+light = "kanagawa-lotus"
 
 [editor]
 rulers = [90]
 text-width = 90
+# Color the mode name in the status line, so NOR/INS/SEL is easy to spot.
+color-modes = true
+
+[editor.cursor-shape]
+insert = "bar"
+select = "underline"
+
+[editor.indent-guides]
+render = true
+skip-levels = 1
+
+# The defaults, plus the git branch next to the file name.
+[editor.statusline]
+left = ["mode", "spinner", "version-control", "file-name", "read-only-indicator", "file-modification-indicator"]
 
 # Save when switching away from Helix, like Zed's autosave.
 [editor.auto-save]
