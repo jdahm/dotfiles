@@ -31,3 +31,19 @@
 "brew-cask:session-manager-plugin" = "latest"
 "brew-cask:openvpn-connect" = "latest"
 "brew-cask:spotify" = "latest"
+
+# Files to link, relative to this file
+[dotfiles]
+"~/.config/ghostty/config" = "../ghostty/config"
+"~/.config/zed/keymap.json" = "../zed/keymap.json"
+"~/.config/zed/settings.json" = "../zed/settings.json"
+"~/.gnupg/gpg-agent.conf" = "../gnupg/gpg-agent.conf"
+"~/.config/rex/init.lua" = "../rex/init.lua"
+"~/.config/rex/rexdiff.lua" = "../rex/rexdiff.lua"
+
+# Rex keeps these in the app, not in a file
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+"Workspace.terminalFontName" = "JetBrainsMono Nerd Font"
+"Workspace.terminalFontPointSize" = 14.0
+"Workspace.darkThemeID" = "merino-dark"
+"Workspace.lightThemeID" = "merino-light"

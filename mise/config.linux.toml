@@ -1,0 +1,9 @@
+# Linux only. mise loads this file on Linux because miserc.toml turns on auto_env.
+
+[tools]
+# Homebrew has fish on macOS. On Linux this is a static binary, no sudo needed.
+"github:fish-shell/fish-shell" = "latest"
+
+# chsh won't take a shell from the home folder without sudo, so bash starts fish
+[dotfiles]
+"~/.bashrc/fish" = { line = "[[ $- == *i* ]] && [ -x ~/.local/share/mise/shims/fish ] && exec ~/.local/share/mise/shims/fish -l" }

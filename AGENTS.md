@@ -1,8 +1,10 @@
 # Notes for agents
 
 My dotfiles for macOS and Linux. `mise/config.toml` is the source of truth: the
-files to link (`[dotfiles]`), the tools (`[tools]`), the macOS apps
-(`[bootstrap.packages]`) and the installs mise can't do itself (the `bootstrap` task).
+files to link (`[dotfiles]`), the tools (`[tools]`) and the installs mise can't
+do itself (the `bootstrap` task). What only one OS needs goes in
+`mise/config.macos.toml` or `mise/config.linux.toml`, without `os` filters:
+`auto_env` in `mise/miserc.toml` loads the file for the current OS.
 
 ## This repo is public
 
@@ -20,10 +22,10 @@ Check in this order:
    it. An update command you have to run, like `uv self update`, doesn't count:
    under mise it refuses or can be pointed at mise (`PI_SELF_UPDATE_COMMAND`).
 2. If the official install needs root, use mise when there's a build that runs
-   from the home folder (fish on Linux, limited with `os = ["linux"]`).
+   from the home folder (fish, in `config.linux.toml`).
    Otherwise it's a prerequisite in the README.
 3. Everything else goes in `[tools]`. mise's `rust` runs rustup, so it counts.
-4. macOS apps go in `[bootstrap.packages]` as `brew-cask:` with `os = "macos"`.
+4. macOS apps go in `[bootstrap.packages]` in `config.macos.toml`, as `brew-cask:`.
 5. Only needed at work: `mise/config.work.toml`.
 
 Use `"latest"`, never a pinned version. Projects pin in their own mise.toml.
@@ -35,7 +37,6 @@ Use `"latest"`, never a pinned version. Projects pin in their own mise.toml.
   `[tools]`, mise installs uv before the `pypi:` tools that need it.
 - `{{config_root}}` in this global config is `~`, not this folder. Use
   `~/dotfiles/...` in tasks.
-- `line` edits in `[dotfiles]` can't be limited to one OS.
 - Casks from third-party taps need Ruby 3 for mise to read them, so they go in
   the `bootstrap` task instead (rexdiff).
 

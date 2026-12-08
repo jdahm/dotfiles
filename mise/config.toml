@@ -7,9 +7,6 @@ node = "latest"
 rust = { version = "latest", components = "rust-analyzer" }
 uv = "latest"
 
-# Homebrew has fish on macOS. On Linux this is a static binary, no sudo needed.
-"github:fish-shell/fish-shell" = { version = "latest", os = ["linux"] }
-
 gh = "latest"
 git-town = "latest"
 jj = "latest"
@@ -112,19 +109,6 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
 "~/.config/jj/config.toml" = { source = "../jj/config.toml.tera", mode = "template" }
 
-# On Linux, chsh won't take a shell from the home folder without sudo, so bash
-# starts fish. Line edits can't be limited to one OS, but macOS has no fish shim,
-# so the line does nothing there.
-"~/.bashrc/fish" = { line = "[[ $- == *i* ]] && [ -x ~/.local/share/mise/shims/fish ] && exec ~/.local/share/mise/shims/fish -l" }
-
-# macOS only
-"~/.config/ghostty/config" = { source = "../ghostty/config", variants = [{ os = "macos" }] }
-"~/.config/zed/keymap.json" = { source = "../zed/keymap.json", variants = [{ os = "macos" }] }
-"~/.config/zed/settings.json" = { source = "../zed/settings.json", variants = [{ os = "macos" }] }
-"~/.gnupg/gpg-agent.conf" = { source = "../gnupg/gpg-agent.conf", variants = [{ os = "macos" }] }
-"~/.config/rex/init.lua" = { source = "../rex/init.lua", variants = [{ os = "macos" }] }
-"~/.config/rex/rexdiff.lua" = { source = "../rex/rexdiff.lua", variants = [{ os = "macos" }] }
-
 # Installs that mise can't do: Claude Code, which updates itself in the
 # background, and rexdiff. `mise bootstrap` runs this every time, so each step
 # skips what's there.
@@ -133,13 +117,6 @@ run = [
   "test -x ~/.local/bin/claude || curl -fsSL https://claude.ai/install.sh | bash",
   "~/dotfiles/rex/install-rexdiff.sh",
 ]
-
-# Rex keeps these in the app, not in a file
-[bootstrap.settings.macos.defaults."com.superlogical.rex"]
-"Workspace.terminalFontName" = "JetBrainsMono Nerd Font"
-"Workspace.terminalFontPointSize" = 14.0
-"Workspace.darkThemeID" = "merino-dark"
-"Workspace.lightThemeID" = "merino-light"
 
 # Helix from source takes a while, so it's not part of bootstrap. Run it with
 # `mise run install-helix`, and again after changing the commit in the script.
