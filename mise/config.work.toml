@@ -4,3 +4,8 @@ trivy = "latest"
 terraform-docs = "latest"
 flux2 = "latest"
 "pypi:ansible" = { version = "latest", expose = ["ansible-core"] }
+awscli = "latest"
+helm = "latest"
+opentofu = "latest"
+neonctl = "latest"
+"npm:vercel" = "latest"

@@ -43,15 +43,10 @@ atuin = "latest"
 pi = "latest"
 codex = "latest"
 
-awscli = "latest"
 kubectl = "latest"
 kubectx = "latest"
 kubens = "latest"
-helm = "latest"
 k9s = "latest"
-opentofu = "latest"
-neonctl = "latest"
-"npm:vercel" = "latest"
 "npm:prettier" = "latest"
 "pypi:harlequin" = { version = "latest", extras = "postgres" }
 
