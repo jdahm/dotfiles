@@ -105,6 +105,17 @@ if status is-interactive
         direnv hook fish | source
     end
 
+    # Ctrl-T inserts files and Alt-C jumps to a folder, both picked in fzf. fd lists
+    # them, so files in .gitignore are skipped like in rg. fzf also binds Ctrl-R,
+    # but atuin below takes it back.
+    if command -qs fzf
+        set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden --exclude .git'
+        set -gx FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND
+        set -gx FZF_CTRL_T_OPTS "--preview 'bat --color=always --style=numbers {}'"
+        set -gx FZF_ALT_C_COMMAND 'fd --type d --hidden --exclude .git'
+        fzf --fish | source
+    end
+
     # Ctrl-R searches history with atuin. Up arrow stays fish's own prefix search.
     if command -qs atuin
         atuin init fish --disable-up-arrow | source
