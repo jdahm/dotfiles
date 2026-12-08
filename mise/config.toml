@@ -29,6 +29,8 @@ fd = "latest"
 dust = "latest"
 bottom = "latest"
 sd = "latest"
+# Search and rewrite code by syntax tree, not text
+ast-grep = "latest"
 xh = "latest"
 hyperfine = "latest"
 tealdeer = "latest"
