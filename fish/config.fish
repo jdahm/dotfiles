@@ -77,8 +77,6 @@ if status is-interactive
     abbr --add kgp kubectl get pods
     abbr --add kd kubectl describe
     abbr --add kl kubectl logs -f
-    abbr --add kctx kubie ctx
-    abbr --add kns kubie ns
 
     abbr --add g git
     abbr --add gs git status -s

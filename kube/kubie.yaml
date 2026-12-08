@@ -1,3 +1,0 @@
-# Starship already shows the context and namespace, so kubie doesn't add its own prompt.
-prompt:
-  disable: true
