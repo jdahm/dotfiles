@@ -3,5 +3,4 @@
 trivy = "latest"
 terraform-docs = "latest"
 flux2 = "latest"
-# Needs uv from the bootstrap task
 "pypi:ansible" = { version = "latest", expose = ["ansible-core"] }

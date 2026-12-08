@@ -15,8 +15,10 @@ only lists public tools.
 
 Check in this order:
 
-1. If it updates itself (Claude Code, uv), use its own installer in the
-   `bootstrap` task, so only one thing updates it.
+1. If it updates itself in the background, without being asked (Claude Code),
+   use its own installer in the `bootstrap` task. A second manager would fight
+   it. An update command you have to run, like `uv self update`, doesn't count:
+   under mise it refuses or can be pointed at mise (`PI_SELF_UPDATE_COMMAND`).
 2. If the official install needs root, use mise when there's a build that runs
    from the home folder (fish on Linux, limited with `os = ["linux"]`).
    Otherwise it's a prerequisite in the README.
@@ -29,8 +31,8 @@ Use `"latest"`, never a pinned version. Projects pin in their own mise.toml.
 ## mise gotchas
 
 - `mise bootstrap` runs packages, then dotfiles, then tools, then the `bootstrap`
-  task. Something in `[tools]` can't need what the task installs (that's why
-  Harlequin is a `uv tool install` in the task).
+  task. Something in `[tools]` can't need what the task installs. Within
+  `[tools]`, mise installs uv before the `pypi:` tools that need it.
 - `{{config_root}}` in this global config is `~`, not this folder. Use
   `~/dotfiles/...` in tasks.
 - `line` edits in `[dotfiles]` can't be limited to one OS.

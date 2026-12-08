@@ -5,6 +5,7 @@ go = "latest"
 node = "latest"
 # mise installs this with rustup, into ~/.rustup and ~/.cargo
 rust = { version = "stable", components = "rust-analyzer" }
+uv = "latest"
 
 # Homebrew has fish on macOS. On Linux this is a static binary, no sudo needed.
 "github:fish-shell/fish-shell" = { version = "latest", os = ["linux"] }
@@ -50,6 +51,7 @@ opentofu = "latest"
 neonctl = "latest"
 "npm:vercel" = "latest"
 "npm:prettier" = "latest"
+"pypi:harlequin" = { version = "latest", extras = "postgres" }
 
 # Language servers for Helix, which doesn't download its own
 "go:golang.org/x/tools/gopls" = "latest"
@@ -64,6 +66,10 @@ taplo = "latest"
 "npm:vscode-langservers-extracted" = "latest"
 "npm:bash-language-server" = "latest"
 "npm:fish-lsp" = "latest"
+
+[env]
+# pi update would reinstall pi with npm instead of going through mise
+PI_SELF_UPDATE_COMMAND = "mise upgrade pi"
 
 [settings]
 env_file = ".env"
@@ -117,13 +123,12 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/rex/init.lua" = { source = "../rex/init.lua", variants = [{ os = "macos" }] }
 "~/.config/rex/rexdiff.lua" = { source = "../rex/rexdiff.lua", variants = [{ os = "macos" }] }
 
-# Installs that mise can't do itself: tools that update themselves, and rexdiff.
-# `mise bootstrap` runs this every time, so each step skips what's there.
+# Installs that mise can't do: Claude Code, which updates itself in the
+# background, and rexdiff. `mise bootstrap` runs this every time, so each step
+# skips what's there.
 [tasks.bootstrap]
 run = [
   "test -x ~/.local/bin/claude || curl -fsSL https://claude.ai/install.sh | bash",
-  "test -x ~/.local/bin/uv || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh",
-  "~/.local/bin/uv tool install 'harlequin[postgres]'",
   # mise can't install rexdiff itself: reading its tap needs Ruby 3
   "[ $(uname) != Darwin ] || brew list --cask rexdiff >/dev/null 2>&1 || (brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff && brew install --cask rexdiff && rexdiff install)",
 ]

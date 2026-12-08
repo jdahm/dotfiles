@@ -44,7 +44,7 @@ These files stay on the machine and aren't part of this repo.
 
 ## Updating
 
-`mise upgrade` for the tools, `mise bootstrap packages upgrade` for the macOS apps, and `claude update`, `uv self update` and `uv tool upgrade --all` for the rest. Helix builds a pinned commit; change it in `helix/install.sh` and run `mise run install-helix` again.
+`mise upgrade` for the tools, `mise bootstrap packages upgrade` for the macOS apps, and `claude update` for Claude Code. Helix builds a pinned commit; change it in `helix/install.sh` and run `mise run install-helix` again.
 New releases wait 3 days before mise installs them.
 
 Tools I might want again are in `extra-tools.md`. Per-machine fish config goes in `~/.config/fish/local.fish`.
