@@ -3,7 +3,7 @@
 # when the command you're typing reaches it.
 format = "$username$hostname$directory$git_branch$git_state$git_status$line_break$character"
 right_format = "$kubernetes$aws$cmd_duration$jobs"
-# git status in a big repo like ElastiCore can take over a second on a cold cache
+# git status in a big repo can take over a second on a cold cache
 command_timeout = 3000
 
 [character]
