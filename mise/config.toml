@@ -134,38 +134,6 @@ run = [
   "~/dotfiles/rex/install-rexdiff.sh",
 ]
 
-# macOS apps and the formulae mise doesn't have. Removing one here doesn't
-# uninstall it; `mise bootstrap packages prune` does.
-[bootstrap.packages]
-"brew:git" = { os = "macos" }
-"brew:git-lfs" = { os = "macos" }
-"brew:gnupg" = { os = "macos" }
-"brew:pinentry-mac" = { os = "macos" }
-"brew:fish" = { os = "macos" }
-"brew:bash" = { os = "macos" }
-"brew:gawk" = { os = "macos" }
-"brew:direnv" = { os = "macos" }
-# psql and pg_dump. It's keg-only, so fish/config.fish adds it to PATH.
-"brew:libpq" = { os = "macos" }
-
-"brew-cask:font-jetbrains-mono-nerd-font" = { os = "macos" }
-"brew-cask:ghostty" = { os = "macos" }
-"brew-cask:zed" = { os = "macos" }
-"brew-cask:jetbrains-toolbox" = { os = "macos" }
-"brew-cask:temurin" = { os = "macos" }
-"brew-cask:docker-desktop" = { os = "macos" }
-"brew-cask:claude" = { os = "macos" }
-"brew-cask:linear" = { os = "macos" }
-"brew-cask:slack" = { os = "macos" }
-"brew-cask:google-chrome" = { os = "macos" }
-"brew-cask:obsidian" = { os = "macos" }
-"brew-cask:1password" = { os = "macos" }
-"brew-cask:1password-cli" = { os = "macos" }
-# For aws ssm start-session
-"brew-cask:session-manager-plugin" = { os = "macos" }
-"brew-cask:openvpn-connect" = { os = "macos" }
-"brew-cask:spotify" = { os = "macos" }
-
 # Rex keeps these in the app, not in a file
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.terminalFontName" = "JetBrainsMono Nerd Font"

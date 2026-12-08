@@ -1,0 +1,33 @@
+# macOS only. mise loads this file on macOS because miserc.toml turns on auto_env.
+
+# macOS apps and the formulae mise doesn't have. Removing one here doesn't
+# uninstall it; `mise bootstrap packages prune` does.
+[bootstrap.packages]
+"brew:git" = "latest"
+"brew:git-lfs" = "latest"
+"brew:gnupg" = "latest"
+"brew:pinentry-mac" = "latest"
+"brew:fish" = "latest"
+"brew:bash" = "latest"
+"brew:gawk" = "latest"
+"brew:direnv" = "latest"
+# psql and pg_dump. It's keg-only, so fish/config.fish adds it to PATH.
+"brew:libpq" = "latest"
+
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:zed" = "latest"
+"brew-cask:jetbrains-toolbox" = "latest"
+"brew-cask:temurin" = "latest"
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:linear" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+# For aws ssm start-session
+"brew-cask:session-manager-plugin" = "latest"
+"brew-cask:openvpn-connect" = "latest"
+"brew-cask:spotify" = "latest"
