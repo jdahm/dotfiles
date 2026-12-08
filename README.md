@@ -16,18 +16,6 @@ It asks for your git name, email and signing key. Answer `none` for the key to s
 Run `mise bootstrap` again any time; it only does what's missing.
 To build Helix, which takes a while, run `mise run install-helix`.
 
-### Fish on Linux
-
-Bash stays the login shell on Linux, since changing it needs root. Where you have sudo, make mise's fish the login shell. Run this in `fish`:
-
-```fish
-set fish (mise which fish | string replace -r '/github-fish-shell-fish-shell/[^/]+/' '/github-fish-shell-fish-shell/latest/')
-echo $fish | sudo tee -a /etc/shells
-sudo chsh -s $fish $USER
-```
-
-The path goes through mise's `latest` link, so it still works after `mise upgrade`. Without sudo, type `fish` after logging in.
-
 ### Work machines
 
 1. Turn on the work tools in `mise/config.work.toml`:
