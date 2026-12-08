@@ -4,7 +4,9 @@
 	name = {{ vars.git_name }}
 	email = {{ vars.git_email }}
 {%- if vars.git_signing_key != "none" %}
+{%- if vars.git_signing_key != "agent" %}
 	signingkey = {{ vars.git_signing_key }}
+{%- endif %}
 
 [gpg]
 	format = ssh
@@ -15,4 +17,9 @@
 	gpgsign = true
 [gpg "ssh"]
 	allowedSignersFile = ~/.config/git/allowed_signers
+{%- if vars.git_signing_key == "agent" %}
+	# Sign with the first key in the SSH agent, like one forwarded by Rex.
+	# Git 2.34 wants the plain ssh-add output here, without a key:: prefix.
+	defaultKeyCommand = ssh-add -L
+{%- endif %}
 {%- endif %}

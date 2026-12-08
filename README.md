@@ -12,7 +12,7 @@ curl -fsSL https://mise.run | sh
 ~/.local/bin/mise bootstrap --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise --prompt-vars
 ```
 
-It asks for your git name, email and signing key. Answer `none` for the key to skip signing for now, and turn it on later with `mise vars git_signing_key=~/.ssh/id_ed25519.pub`.
+It asks for your git name, email and signing key. Answer `agent` on a remote host to sign with the key in a forwarded SSH agent (start one from the Mac with `ragent HOST`), or `none` to skip signing for now and turn it on later with `mise vars git_signing_key=~/.ssh/id_ed25519.pub`.
 Run `mise bootstrap` again any time; it only does what's missing.
 To build Helix, which takes a while, run `mise run install-helix`.
 
