@@ -131,8 +131,7 @@ default = "~/.ssh/id_ed25519.pub"
 [tasks.bootstrap]
 run = [
   "test -x ~/.local/bin/claude || curl -fsSL https://claude.ai/install.sh | bash",
-  # mise can't install rexdiff itself: reading its tap needs Ruby 3
-  "[ $(uname) != Darwin ] || brew list --cask rexdiff >/dev/null 2>&1 || (brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff && brew install --cask rexdiff && rexdiff install)",
+  "~/dotfiles/rex/install-rexdiff.sh",
 ]
 
 # macOS apps and the formulae mise doesn't have. Removing one here doesn't
