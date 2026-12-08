@@ -15,9 +15,16 @@ end
 if test (uname) = Darwin
     fish_add_path --path $HOME/Library/Application\ Support/JetBrains/Toolbox/scripts
 end
-# Tools from ~/.config/mise/config.toml, through shims. This goes last so the shims come first in PATH.
+# Tools from ~/.config/mise/config.toml. This goes last so mise's tools come first in PATH.
+# Interactive shells put the real install folders on PATH and update them at each
+# prompt, which skips the ~20 ms a shim adds to every call. Scripts and fish -c have
+# no prompt, so they use the shims.
 if command -qs mise
-    mise activate fish --shims | source
+    if status is-interactive
+        mise activate fish | source
+    else
+        mise activate fish --shims | source
+    end
 end
 
 if command -qs hx
@@ -30,11 +37,8 @@ if status is-interactive
 
     set -g fish_greeting
 
-    # starship and zoxide run at every shell start, so ask mise for the installed
-    # binary instead of using the shim. A shim exists even when its version isn't
-    # installed yet, and calling it then prints errors or starts an install.
-    if command -qs mise; and set -l starship (mise which starship 2>/dev/null)
-        $starship init fish | source
+    if command -qs starship
+        starship init fish | source
         # Collapse earlier prompts to a bare ❯ so scrollback stays readable
         function starship_transient_prompt_func
             set_color magenta
@@ -90,8 +94,8 @@ if status is-interactive
     end
 
     # cd works as usual, and jumps to a frequently used folder when the path doesn't exist
-    if command -qs mise; and set -l zoxide (mise which zoxide 2>/dev/null)
-        $zoxide init fish --cmd cd | source
+    if command -qs zoxide
+        zoxide init fish --cmd cd | source
     end
 
     if command -qs direnv
@@ -99,10 +103,7 @@ if status is-interactive
     end
 
     # Ctrl-R searches history with atuin. Up arrow stays fish's own prefix search.
-    # atuin runs before and after every command, so put its real folder on PATH
-    # instead of going through the mise shim each time.
-    if command -qs mise; and set -l atuin (mise which atuin 2>/dev/null)
-        fish_add_path --path --move (path dirname $atuin)
+    if command -qs atuin
         atuin init fish --disable-up-arrow | source
     end
 
