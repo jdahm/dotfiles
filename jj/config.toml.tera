@@ -5,3 +5,10 @@
 [user]
 name = "{{ vars.git_name }}"
 email = "{{ vars.git_email }}"
+
+[ui]
+# jj with no subcommand shows the log
+default-command = "log"
+# Git-style diffs through delta, like git itself
+diff-formatter = ":git"
+pager = "delta"

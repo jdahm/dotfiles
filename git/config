@@ -10,12 +10,29 @@
 [interactive]
 	diffFilter = "delta --color-only"
 
+# n and N jump between files in a long diff
+[delta]
+	navigate = true
+
 # Show the original lines in conflicts too, not just both sides
 [merge]
 	conflictStyle = zdiff3
 
 [diff]
 	algorithm = histogram
+	# Color moved lines differently from real additions and deletions
+	colorMoved = default
+
+# Show the diff below the commit message while writing it. Git leaves it out of
+# the message.
+[commit]
+	verbose = true
+
+# Most recently used branches first, and v1.10 after v1.9
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
 
 # Remember how I resolved a conflict and reuse it when the same one comes back,
 # like when git town sync rebases a stack of branches

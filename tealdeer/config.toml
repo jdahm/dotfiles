@@ -1,0 +1,3 @@
+# Refresh the tldr pages when they're older than the update interval (a month by default)
+[updates]
+auto_update = true
