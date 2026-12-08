@@ -44,8 +44,8 @@ pi = "latest"
 codex = "latest"
 
 kubectl = "latest"
-kubectx = "latest"
-kubens = "latest"
+# Switches context and namespace per shell, not in the shared ~/.kube/config
+kubie = "latest"
 k9s = "latest"
 "npm:prettier" = "latest"
 "pypi:harlequin" = { version = "latest", extras = "postgres" }
@@ -105,6 +105,7 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/fish/functions" = { source = "../fish/functions", mode = "symlink-each" }
 "~/.zprofile" = "../zsh/zprofile"
 "~/.config/atuin/config.toml" = "../atuin/config.toml"
+"~/.kube/kubie.yaml" = "../kube/kubie.yaml"
 "~/.config/git/config" = "../git/config"
 "~/.config/git/ignore" = "../git/ignore"
 "~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
