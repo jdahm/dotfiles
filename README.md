@@ -20,13 +20,13 @@ This clones the repo to `~/dotfiles`, links `~/.config/mise` to `~/dotfiles/mise
 - installs the tools in `[tools]`
 - runs the `bootstrap` task, which installs Claude Code, uv and Harlequin
 
-`--prompt-vars` asks for your git name, email and signing key. Change them later with `mise vars`.
+`--prompt-vars` asks for your git name, email and signing key. Answer `none` for the key to skip commit signing until you have one.
 Run `mise bootstrap` again whenever the config changes. It's safe to repeat.
 
 Then, by hand:
 
 1. Build Helix with `helix/install.sh`.
-2. Add your signing key to `~/.config/git/allowed_signers`:
+2. Set up signing. If you skipped it, turn it on with `mise vars git_signing_key=~/.ssh/id_ed25519.pub` and `mise dot apply`. Then add the key to `~/.config/git/allowed_signers`:
    ```
    you@example.com namespaces="git" ssh-ed25519 AAAA…
    ```

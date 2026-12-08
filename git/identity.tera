@@ -3,6 +3,7 @@
 [user]
 	name = {{ vars.git_name }}
 	email = {{ vars.git_email }}
+{%- if vars.git_signing_key != "none" %}
 	signingkey = {{ vars.git_signing_key }}
 
 [gpg]
@@ -14,3 +15,4 @@
 	gpgsign = true
 [gpg "ssh"]
 	allowedSignersFile = ~/.config/git/allowed_signers
+{%- endif %}

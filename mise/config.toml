@@ -84,7 +84,7 @@ prompt = "Personal git email"
 required = "Run `mise vars prompt` to set git_email"
 
 [vars.git_signing_key]
-prompt = "SSH key for signing commits"
+prompt = "SSH key for signing commits, or none to skip signing for now"
 default = "~/.ssh/id_ed25519.pub"
 
 # Files to link, relative to this file. This folder itself is linked to
