@@ -32,6 +32,9 @@ if command -qs hx
     set -gx VISUAL hx
 end
 
+# ripgrep only reads a config file when this points to one
+set -gx RIPGREP_CONFIG_PATH ~/.config/ripgrep/config
+
 if status is-interactive
     set -g fish_color_command blue
 

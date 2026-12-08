@@ -1,0 +1,13 @@
+# Default flags for rg. Fish points RIPGREP_CONFIG_PATH here.
+
+# Ignore case unless the search has an uppercase letter
+--smart-case
+
+# Search hidden files and folders like .github/ and .envrc. Files in .gitignore
+# are still skipped. .git itself never is, so skip it here.
+--hidden
+--glob=!.git/
+
+# Cut very long lines, like minified JS, and show the start of them instead
+--max-columns=200
+--max-columns-preview
