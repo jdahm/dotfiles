@@ -48,7 +48,7 @@ if status is-interactive
     end
 
     if command -qs brew
-        abbr --add brew-update brew bundle --global
+        abbr --add brew-update mise bootstrap packages upgrade
     end
 
     if command -qs hx

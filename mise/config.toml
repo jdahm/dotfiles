@@ -1,9 +1,13 @@
-# Command-line tools for macOS and Linux. They're on PATH through mise's shims
-# (see fish/config.fish). Install with `mise install`, update with `mise upgrade`.
-# Projects that need a specific version pin it in their own mise.toml.
+# Tools for macOS and Linux, on PATH through mise's shims.
+# Projects pin versions in their own mise.toml.
 [tools]
 go = "latest"
 node = "latest"
+# mise installs this with rustup, into ~/.rustup and ~/.cargo
+rust = { version = "stable", components = "rust-analyzer" }
+
+# Homebrew has fish on macOS. On Linux this is a static binary, no sudo needed.
+"github:fish-shell/fish-shell" = { version = "latest", os = ["linux"] }
 
 gh = "latest"
 git-town = "latest"
@@ -63,14 +67,14 @@ taplo = "latest"
 
 [settings]
 env_file = ".env"
-# The following ensures we use a global GOBIN ($GOPATH/bin and GOPATH defaults to $HOME/go) but
-# Use the compiler version specified by mise.
+# Wait a few days before taking a new release, in case it gets pulled
+minimum_release_age = "3d"
+# Keep go install putting binaries in ~/go/bin, but use mise's Go
 go_set_gobin = false
 go_set_goroot = true
 
-# Answers for the git and jj identity templates. `mise bootstrap --prompt-vars` or
-# `mise vars prompt` asks for them once and saves them outside this repo, in
-# ~/.local/state/mise/vars.toml.
+# For the git and jj identity templates. mise asks once and keeps the answers
+# in ~/.local/state/mise/vars.toml, outside the repo.
 [vars.git_name]
 prompt = "Git author name"
 default = "Johann Dahm"
@@ -83,9 +87,8 @@ required = "Run `mise vars prompt` to set git_email"
 prompt = "SSH key for signing commits"
 default = "~/.ssh/id_ed25519.pub"
 
-# Config files to link into place, with `mise dot apply`. Sources are relative
-# to this file. mise's own config isn't here: `mise bootstrap --config-dir mise`
-# links ~/.config/mise to this folder.
+# Files to link, relative to this file. This folder itself is linked to
+# ~/.config/mise by `mise bootstrap --config-dir mise`.
 [dotfiles]
 "~/.config/helix/config.toml" = "../helix/config.toml"
 "~/.config/helix/languages.toml" = "../helix/languages.toml"
@@ -93,8 +96,7 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.vimrc" = "../vim/vimrc"
 "~/.ideavimrc" = "../ideavim/ideavimrc"
 "~/.config/fish/config.fish" = "../fish/config.fish"
-"~/.config/fish/functions/lsbr.fish" = "../fish/functions/lsbr.fish"
-"~/.config/fish/functions/y.fish" = "../fish/functions/y.fish"
+"~/.config/fish/functions" = { source = "../fish/functions", mode = "symlink-each" }
 "~/.zprofile" = "../zsh/zprofile"
 "~/.config/atuin/config.toml" = "../atuin/config.toml"
 "~/.config/git/config" = "../git/config"
@@ -102,8 +104,12 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
 "~/.config/jj/config.toml" = { source = "../jj/config.toml.tera", mode = "template" }
 
+# On Linux, chsh won't take a shell from the home folder without sudo, so bash
+# starts fish. Line edits can't be limited to one OS, but macOS has no fish shim,
+# so the line does nothing there.
+"~/.bashrc/fish" = { line = "[[ $- == *i* ]] && [ -x ~/.local/share/mise/shims/fish ] && exec ~/.local/share/mise/shims/fish -l" }
+
 # macOS only
-"~/.Brewfile" = { source = "../homebrew/Brewfile", variants = [{ os = "macos" }] }
 "~/.config/ghostty/config" = { source = "../ghostty/config", variants = [{ os = "macos" }] }
 "~/.config/zed/keymap.json" = { source = "../zed/keymap.json", variants = [{ os = "macos" }] }
 "~/.config/zed/settings.json" = { source = "../zed/settings.json", variants = [{ os = "macos" }] }
@@ -111,16 +117,50 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/rex/init.lua" = { source = "../rex/init.lua", variants = [{ os = "macos" }] }
 "~/.config/rex/rexdiff.lua" = { source = "../rex/rexdiff.lua", variants = [{ os = "macos" }] }
 
-# Tools with their own installers, so they work the same on macOS and Linux.
-# `mise bootstrap` runs this task last, every time, so each step skips tools
-# that are already installed. Update them with claude update, rustup update,
-# uv self update and uv tool upgrade --all.
+# Tools that update themselves, from their own installers. `mise bootstrap`
+# runs this every time, so each step skips what's already there.
 [tasks.bootstrap]
 run = [
   "test -x ~/.local/bin/claude || curl -fsSL https://claude.ai/install.sh | bash",
-  "test -x ~/.cargo/bin/rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path",
-  "~/.cargo/bin/rustup component add rust-analyzer",
   "test -x ~/.local/bin/uv || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh",
   "~/.local/bin/uv tool install 'harlequin[postgres]'",
-  "~/.local/bin/uv tool install ansible --with-executables-from ansible-core",
 ]
+
+# macOS apps and the formulae mise doesn't have. Removing one here doesn't
+# uninstall it; `mise bootstrap packages prune` does.
+[bootstrap.packages]
+"brew:git" = { os = "macos" }
+"brew:git-lfs" = { os = "macos" }
+"brew:gnupg" = { os = "macos" }
+"brew:pinentry-mac" = { os = "macos" }
+"brew:fish" = { os = "macos" }
+"brew:bash" = { os = "macos" }
+"brew:gawk" = { os = "macos" }
+"brew:direnv" = { os = "macos" }
+# psql and pg_dump. It's keg-only, so fish/config.fish adds it to PATH.
+"brew:libpq" = { os = "macos" }
+
+"brew-cask:font-jetbrains-mono-nerd-font" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:zed" = { os = "macos" }
+"brew-cask:jetbrains-toolbox" = { os = "macos" }
+"brew-cask:temurin" = { os = "macos" }
+"brew-cask:docker-desktop" = { os = "macos" }
+"brew-cask:claude" = { os = "macos" }
+"brew-cask:linear" = { os = "macos" }
+"brew-cask:slack" = { os = "macos" }
+"brew-cask:google-chrome" = { os = "macos" }
+"brew-cask:obsidian" = { os = "macos" }
+"brew-cask:1password" = { os = "macos" }
+"brew-cask:1password-cli" = { os = "macos" }
+# For aws ssm start-session
+"brew-cask:session-manager-plugin" = { os = "macos" }
+"brew-cask:openvpn-connect" = { os = "macos" }
+"brew-cask:spotify" = { os = "macos" }
+
+# Rex keeps these in the app, not in a file
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+"Workspace.terminalFontName" = "JetBrainsMono Nerd Font"
+"Workspace.terminalFontPointSize" = 14.0
+"Workspace.darkThemeID" = "merino-dark"
+"Workspace.lightThemeID" = "merino-light"

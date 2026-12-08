@@ -1,88 +1,114 @@
 # dotfiles
 
-My config for fish, git, Helix, Zed, Ghostty and friends, for macOS and Linux.
+My config for fish, git, Helix, Zed, Ghostty and friends, on macOS and Linux.
 [mise](https://mise.jdx.dev) links the files into place and installs the tools.
 
 ## Setup
 
-On Linux, install git, curl, fish and a C compiler first (`apt install git curl fish build-essential` on Debian or Ubuntu).
-On macOS, install [Homebrew](https://brew.sh).
+On macOS, install [Homebrew](https://brew.sh) first.
+On Linux, install git, curl and a C compiler (`apt install git curl build-essential`). After that nothing needs sudo; everything goes in your home folder.
 
 ```sh
 curl -fsSL https://mise.run | sh
 ~/.local/bin/mise bootstrap --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise --prompt-vars
 ```
 
-This clones the repo to `~/dotfiles` and links `~/.config/mise` to `~/dotfiles/mise`.
-`--prompt-vars` asks once for your git name, personal email and signing key, for `~/.config/git/identity` and `~/.config/jj/config.toml`. Change them later with `mise vars prompt`.
-Later, run `mise bootstrap` again after changing the config. It's safe to repeat. It:
+This clones the repo to `~/dotfiles`, links `~/.config/mise` to `~/dotfiles/mise`, and then:
 
-- links the config files into `~` and `~/.config` (the `[dotfiles]` list in `mise/config.toml`)
-- installs the command-line tools listed in `mise/config.toml`
-- runs the `bootstrap` task in `mise/config.toml`, which installs Claude Code, rustup, uv, Harlequin and Ansible
+- on macOS, installs the Homebrew formulae and apps in `[bootstrap.packages]` and sets Rex's font and themes
+- links the files in `[dotfiles]`, and on Linux adds a line to `~/.bashrc` that starts fish
+- installs the tools in `[tools]`
+- runs the `bootstrap` task, which installs Claude Code, uv and Harlequin
 
-Then finish by hand:
+`--prompt-vars` asks for your git name, email and signing key. Change them later with `mise vars`.
+Run `mise bootstrap` again whenever the config changes. It's safe to repeat.
 
-1. On macOS, install the apps and remaining formulae: `brew bundle --global`. If it stops at rexdiff, run `brew trust rednafi/rexdiff` and run it again. Then run `rexdiff install`, which writes `~/.config/rex/rexdiff_toggle.lua`.
-2. Build Helix: `helix/install.sh`. It builds a pinned commit from source.
-3. Add your signing key to `~/.config/git/allowed_signers`, so git can check signed commits:
+Then, by hand:
+
+1. Build Helix with `helix/install.sh`.
+2. Add your signing key to `~/.config/git/allowed_signers`:
    ```
    you@example.com namespaces="git" ssh-ed25519 AAAA…
    ```
-4. On a work machine, use the work email in work repos. `git/config` includes `~/.config/git/local` if it exists, so write that file and the one it points to:
-   ```ini
-   # ~/.config/git/local
-   [includeIf "hasconfig:remote.*.url:git@github.com:your-org/**"]
-   	path = ~/.config/git/work
+3. On macOS, install rexdiff, which shows a coding agent's diff in a Rex pane. It's not in `[bootstrap.packages]` because mise needs Ruby 3 to read its tap.
+   ```sh
+   brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff
+   brew install --cask rexdiff && rexdiff install
    ```
-   ```ini
-   # ~/.config/git/work
-   [user]
-   	email = you@work.example
-   ```
-   Add the work email to `~/.config/git/allowed_signers` too.
-   jj can't match on remotes, so it needs the work repo folders listed in `~/.config/jj/conf.d/work.toml`. It matches whole folders, so list each worktree folder too:
-   ```toml
-   --when.repositories = ["~/work-repo", "~/work-repo-review"]
 
-   [user]
-   email = "you@work.example"
-   ```
-5. In Rex, set the terminal font to JetBrainsMono Nerd Font (Settings › Terminal › Typography). Rex keeps it in the app, not in a file.
+### Work machines
+
+Use the work email in work repos. `git/config` includes `~/.config/git/local` if it exists:
+
+```ini
+# ~/.config/git/local
+[includeIf "hasconfig:remote.*.url:git@github.com:your-org/**"]
+	path = ~/.config/git/work
+```
+
+```ini
+# ~/.config/git/work
+[user]
+	email = you@work.example
+```
+
+Add the work email to `~/.config/git/allowed_signers` too.
+
+jj can't match on remotes, so list the work folders, worktrees included, in `~/.config/jj/conf.d/work.toml`:
+
+```toml
+--when.repositories = ["~/work-repo", "~/work-repo-review"]
+
+[user]
+email = "you@work.example"
+```
+
+For the work tools in `mise/config.work.toml`, put this in `~/.config/mise/miserc.local.toml` (git ignores it) and run `mise install`. Do it after the first bootstrap, since Ansible needs uv.
+
+```toml
+env = ["work"]
+```
 
 ## Where tools come from
 
+My rules, in order:
+
+1. If a tool updates itself, use its own installer, so only one thing updates it.
+2. If the official install needs root, use mise when there's a build that runs from your home folder, like fish on Linux. Otherwise it's a prerequisite.
+3. If mise just drives the official installer, use mise. Its `rust` runs rustup.
+4. Everything else goes in mise.
+
 | Source | What | Update with |
 |---|---|---|
-| `mise/config.toml` | most command-line tools (go, node, gh, jq, kubectl, …) | `mise upgrade` |
-| Their own installers, in the `bootstrap` task in `mise/config.toml` | rustup, uv, mise, Claude Code | `rustup update`, `uv self update`, `mise self-update`, `claude update` |
-| uv | Harlequin, Ansible | `uv tool upgrade --all` |
-| `homebrew/Brewfile` (macOS only) | apps, fonts, and a few formulae like git, fish and libpq | `brew bundle --global` |
-| `helix/install.sh` | Helix, built from source | change the commit in the script and rerun it |
+| `mise/config.toml` | most tools, rust, and fish on Linux | `mise upgrade` |
+| `mise/config.work.toml` | work tools, when turned on | `mise upgrade` |
+| `bootstrap` task | Claude Code, uv | `claude update`, `uv self update` |
+| uv, from the `bootstrap` task | Harlequin (mise would need uv before it exists) | `uv tool upgrade --all` |
+| mise's installer | mise | `mise self-update` |
+| `[bootstrap.packages]` in `mise/config.toml` | macOS apps and fonts, and Homebrew formulae like git, fish and libpq | `mise bootstrap packages upgrade` |
+| `helix/install.sh` | Helix at a pinned commit | edit the commit, rerun |
 
-mise tools are on `PATH` through mise's shims, so scripts and editors see them too.
-Tools I don't install by default, but might want again, are in `extra-tools.md`.
+New releases wait 3 days before mise installs them (`minimum_release_age`).
+Tools I don't install but might want again are in `extra-tools.md`.
 
 ## Files
 
-Each app has its own folder, and each file keeps the name it has where it's linked.
-The top level only holds the docs.
+Each app has its own folder, and files keep the name they're linked as.
 
 | Folder | Linked to |
 |---|---|
 | `fish/` | `~/.config/fish/` |
 | `zsh/` | `~/.zprofile` |
 | `git/` | `~/.config/git/` |
-| `helix/` | `~/.config/helix/config.toml` and `languages.toml` (and `install.sh` builds Helix) |
-| `mise/` | `~/.config/mise/` (the whole folder) |
+| `helix/` | `~/.config/helix/` |
+| `mise/` | `~/.config/mise/` |
 | `starship/` | `~/.config/starship.toml` |
 | `atuin/` | `~/.config/atuin/config.toml` |
-| `jj/` | `~/.config/jj/config.toml` (rendered from a template) |
+| `jj/` | `~/.config/jj/config.toml` (from a template) |
 | `vim/`, `ideavim/` | `~/.vimrc`, `~/.ideavimrc` |
-| `homebrew/` | `~/.Brewfile` (macOS only) |
-| `ghostty/` | `~/.config/ghostty/config` (macOS only) |
-| `zed/` | `~/.config/zed/` (macOS only) |
-| `gnupg/` | `~/.gnupg/gpg-agent.conf` (macOS only) |
-| `rex/` | `~/.config/rex/init.lua` and `rexdiff.lua` (macOS only) |
+| `ghostty/` | `~/.config/ghostty/config` (macOS) |
+| `zed/` | `~/.config/zed/` (macOS) |
+| `gnupg/` | `~/.gnupg/gpg-agent.conf` (macOS) |
+| `rex/` | `~/.config/rex/` (macOS) |
 
-Machine-specific fish config goes in `~/.config/fish/local.fish`, which `config.fish` sources if it exists.
+Per-machine fish config goes in `~/.config/fish/local.fish`.
