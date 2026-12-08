@@ -18,45 +18,33 @@ To build Helix, which takes a while, run `mise run install-helix`.
 
 ### Work machines
 
-Turn on the work tools in `mise/config.work.toml`:
+1. Turn on the work tools in `mise/config.work.toml`:
+   ```sh
+   echo 'env = ["work"]' > ~/.config/mise/miserc.local.toml
+   mise bootstrap
+   ```
+2. Make git use your work email in repos from your company's GitHub org. Create `~/.config/git/local`, with your org in place of `your-org`:
+   ```ini
+   [includeIf "hasconfig:remote.*.url:git@github.com:your-org/**"]
+   	path = ~/.config/git/work
+   ```
+   Then create `~/.config/git/work` with your work email:
+   ```ini
+   [user]
+   	email = you@work.example
+   ```
+3. Do the same for jj. It can't check remotes, so it goes by folder instead. Create `~/.config/jj/conf.d/work.toml` with your work repo folders and email, and add each new worktree folder to the list:
+   ```toml
+   --when.repositories = ["~/work-repo", "~/work-repo-review"]
+   [user]
+   email = "you@work.example"
+   ```
 
-```sh
-echo 'env = ["work"]' > ~/.config/mise/miserc.local.toml
-mise bootstrap
-```
+These files stay on the machine and aren't part of this repo.
 
-For the work email in work repos, git needs two files:
+## Updating
 
-```ini
-# ~/.config/git/local
-[includeIf "hasconfig:remote.*.url:git@github.com:your-org/**"]
-	path = ~/.config/git/work
-```
-
-```ini
-# ~/.config/git/work
-[user]
-	email = you@work.example
-```
-
-jj matches folders instead of remotes, so list each work repo and worktree:
-
-```toml
-# ~/.config/jj/conf.d/work.toml
---when.repositories = ["~/work-repo", "~/work-repo-review"]
-[user]
-email = "you@work.example"
-```
-
-## Where things come from
-
-Everything is in `mise/config.toml`: the files to link, the tools, the macOS apps and the installs mise can't do itself. My rules for where a tool comes from:
-
-1. If it updates itself (Claude Code, uv), use its own installer.
-2. If the official install needs root, use mise when there's a build for the home folder (fish on Linux).
-3. Everything else goes in mise. Its `rust` runs rustup, so `rustup update` still works.
-
-Update with `mise upgrade`, `mise bootstrap packages upgrade` for the macOS apps, and `claude update`, `uv self update` and `uv tool upgrade --all` for the rest. Helix builds a pinned commit; change it in `helix/install.sh` and run `mise run install-helix` again.
+`mise upgrade` for the tools, `mise bootstrap packages upgrade` for the macOS apps, and `claude update`, `uv self update` and `uv tool upgrade --all` for the rest. Helix builds a pinned commit; change it in `helix/install.sh` and run `mise run install-helix` again.
 New releases wait 3 days before mise installs them.
 
 Tools I might want again are in `extra-tools.md`. Per-machine fish config goes in `~/.config/fish/local.fish`.

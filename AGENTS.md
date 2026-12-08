@@ -1,0 +1,43 @@
+# Notes for agents
+
+My dotfiles for macOS and Linux. `mise/config.toml` is the source of truth: the
+files to link (`[dotfiles]`), the tools (`[tools]`), the macOS apps
+(`[bootstrap.packages]`) and the installs mise can't do itself (the `bootstrap` task).
+
+## This repo is public
+
+Don't commit anything about my work: company or repo names, internal hosts, work
+emails, model or provider setup. Work-only config lives in files on the machine
+(see "Work machines" in the README). `mise/config.work.toml` is fine because it
+only lists public tools.
+
+## Where a new tool goes
+
+Check in this order:
+
+1. If it updates itself (Claude Code, uv), use its own installer in the
+   `bootstrap` task, so only one thing updates it.
+2. If the official install needs root, use mise when there's a build that runs
+   from the home folder (fish on Linux, limited with `os = ["linux"]`).
+   Otherwise it's a prerequisite in the README.
+3. Everything else goes in `[tools]`. mise's `rust` runs rustup, so it counts.
+4. macOS apps go in `[bootstrap.packages]` as `brew-cask:` with `os = "macos"`.
+5. Only needed at work: `mise/config.work.toml`.
+
+Use `"latest"`, never a pinned version. Projects pin in their own mise.toml.
+
+## mise gotchas
+
+- `mise bootstrap` runs packages, then dotfiles, then tools, then the `bootstrap`
+  task. Something in `[tools]` can't need what the task installs (that's why
+  Harlequin is a `uv tool install` in the task).
+- `{{config_root}}` in this global config is `~`, not this folder. Use
+  `~/dotfiles/...` in tasks.
+- `line` edits in `[dotfiles]` can't be limited to one OS.
+- Casks from third-party taps need Ruby 3 for mise to read them, so they go in
+  the `bootstrap` task instead (rexdiff).
+
+## Checking a change
+
+`mise install --dry-run`, `mise dot diff` and `mise bootstrap plan` show what
+would change without changing it.
