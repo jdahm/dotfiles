@@ -4,3 +4,7 @@
 # Homebrew has fish on macOS. On Linux this is a static binary, no sudo needed.
 # To make it the login shell, see "Fish on Linux" in the README.
 "github:fish-shell/fish-shell" = "latest"
+
+# Puts mise's tools, fish included, on bash's PATH
+[dotfiles]
+"~/.bashrc/mise" = { line = 'eval "$(~/.local/bin/mise activate bash)"' }
