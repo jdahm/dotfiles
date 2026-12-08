@@ -117,13 +117,15 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/rex/init.lua" = { source = "../rex/init.lua", variants = [{ os = "macos" }] }
 "~/.config/rex/rexdiff.lua" = { source = "../rex/rexdiff.lua", variants = [{ os = "macos" }] }
 
-# Tools that update themselves, from their own installers. `mise bootstrap`
-# runs this every time, so each step skips what's already there.
+# Installs that mise can't do itself: tools that update themselves, and rexdiff.
+# `mise bootstrap` runs this every time, so each step skips what's there.
 [tasks.bootstrap]
 run = [
   "test -x ~/.local/bin/claude || curl -fsSL https://claude.ai/install.sh | bash",
   "test -x ~/.local/bin/uv || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh",
   "~/.local/bin/uv tool install 'harlequin[postgres]'",
+  # mise can't install rexdiff itself: reading its tap needs Ruby 3
+  "[ $(uname) != Darwin ] || brew list --cask rexdiff >/dev/null 2>&1 || (brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff && brew install --cask rexdiff && rexdiff install)",
 ]
 
 # macOS apps and the formulae mise doesn't have. Removing one here doesn't
@@ -164,3 +166,8 @@ run = [
 "Workspace.terminalFontPointSize" = 14.0
 "Workspace.darkThemeID" = "merino-dark"
 "Workspace.lightThemeID" = "merino-light"
+
+# Helix from source takes a while, so it's not part of bootstrap. Run it with
+# `mise run install-helix`, and again after changing the commit in the script.
+[tasks.install-helix]
+run = "~/dotfiles/helix/install.sh"

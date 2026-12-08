@@ -17,4 +17,4 @@ cargo install --path ~/helix/helix-term --locked
 mkdir -p ~/.config/helix
 ln -sfn ~/helix/runtime ~/.config/helix/runtime
 
-hx --health | head -n 5
+~/.cargo/bin/hx --health | head -n 5
