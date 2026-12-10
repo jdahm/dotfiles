@@ -107,6 +107,9 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/git/ignore" = "../git/ignore"
 "~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
 "~/.config/jj/config.toml" = { source = "../jj/config.toml.tera", mode = "template" }
+"~/.pi/agent/extensions" = { source = "../pi/extensions", mode = "symlink-each" }
+# Only the packages key: Pi writes its own state to the rest of settings.json
+"~/.pi/agent/settings.json/packages" = { source = "../pi/settings.json", merge = true }
 
 # Installs that mise can't do: Claude Code, which updates itself in the
 # background, and rexdiff. `mise bootstrap` runs this every time, so each step
