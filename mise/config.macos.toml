@@ -54,3 +54,5 @@ atuin = "latest"
 "Workspace.terminalFontPointSize" = 14.0
 "Workspace.darkThemeID" = "merino-dark"
 "Workspace.lightThemeID" = "merino-light"
+# Off: Pi draws its cursor as a colored cell at column 0, which would spill into the padding
+"Workspace.terminalPaddingColor" = "background"
