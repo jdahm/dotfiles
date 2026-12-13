@@ -1,21 +1,23 @@
 # Extra tools
 
 Tools I've used or wanted at some point but don't install by default.
-Install one with the command next to it.
+Install one with the command next to it. `mise use -g` adds the tool to
+`[tools]` in `mise/config.toml`, because `~/.config/mise` is this repo's `mise`
+folder. The `brew install` ones aren't in mise's registry.
 
 ## Terminal tools
 
 | Tool | What it does | Install |
 |---|---|---|
 | procs | Modern replacement for `ps` | `brew install procs` |
-| viddy | Modern `watch` | `brew install viddy` |
+| viddy | Modern `watch` | `mise use -g viddy` |
 | trash | Move files to the macOS Trash instead of deleting them | `brew install trash` |
 | align | Line up text in columns | `brew install align` |
 | grc | Colorize log files and command output | `brew install grc` |
-| gron | Make JSON greppable | `brew install gron` |
+| gron | Make JSON greppable | `mise use -g gron` |
 | urlview | Pick a URL out of text and open it | `brew install urlview` |
 | ansifilter | Strip ANSI codes or convert them to HTML, LaTeX, RTF | `brew install ansifilter` |
-| numbat | Calculator language with units | `brew install numbat` |
+| numbat | Calculator language with units | `mise use -g numbat` |
 | pwgen | Password generator | `brew install pwgen` |
 | wget | Download files | `brew install wget` |
 | coreutils | GNU `ls`, `date`, `sort` and friends, as `gls`, `gdate`, … | `brew install coreutils` |
@@ -25,15 +27,15 @@ Install one with the command next to it.
 
 | Tool | What it does | Install |
 |---|---|---|
-| gum | Prompts, spinners and menus for shell scripts | `brew install gum` |
-| vhs | Record terminal sessions as GIFs from a script | `brew install vhs` |
+| gum | Prompts, spinners and menus for shell scripts | `mise use -g gum` |
+| vhs | Record terminal sessions as GIFs from a script | `mise use -g vhs` |
 | wishlist | One menu for all your SSH hosts | `brew install wishlist` |
 
 ## Shells and prompts
 
 | Tool | What it does | Install |
 |---|---|---|
-| nushell | Shell built around structured data | `brew install nushell` |
+| nushell | Shell built around structured data | `mise use -g nushell` |
 
 ## HTTP
 
@@ -48,26 +50,24 @@ Install one with the command next to it.
 |---|---|---|
 | llvm | Clang, clangd, clang-format, LLDB | `brew install llvm` |
 | lld | LLVM's fast linker | `brew install lld` |
-| buf | Lint, format and generate code from Protocol Buffers | `brew install buf` |
-| protobuf | `protoc` compiler | `brew install protobuf` |
+| buf | Lint, format and generate code from Protocol Buffers | `mise use -g buf` |
+| protobuf | `protoc` compiler | `mise use -g protoc` |
 | dockerfmt | Dockerfile formatter | `brew install dockerfmt` |
 | git-crypt | Transparently encrypt files in a git repo | `brew install git-crypt` |
 | sem-cli | Semantic diffs and blame at the function level | `brew install sem-cli` |
 | jsonnet | Templating language for JSON | `brew install jsonnet` |
 | graphviz | Render graphs from `.dot` files | `brew install graphviz` |
 | imagemagick | Convert and edit images from the command line | `brew install imagemagick` |
-| hugo | Static site generator | `brew install hugo` |
-| supabase | Supabase CLI | `brew install supabase/tap/supabase` |
-| ollama | Run LLMs locally | `brew install ollama` |
+| hugo | Static site generator | `mise use -g hugo` |
+| supabase | Supabase CLI | `mise use -g supabase` |
+| ollama | Run LLMs locally | `mise use -g ollama` |
 
 ## Kubernetes
 
 | Tool | What it does | Install |
 |---|---|---|
-| minikube | Local Kubernetes cluster in a VM | `brew install minikube` |
-| kind | Local Kubernetes cluster in Docker | `brew install kind` |
-| flux | GitOps for Kubernetes | `brew install fluxcd/tap/flux` |
-| trivy | Scan images, repos and clusters for vulnerabilities | `brew install trivy` |
+| minikube | Local Kubernetes cluster in a VM | `mise use -g minikube` |
+| kind | Local Kubernetes cluster in Docker | `mise use -g kind` |
 
 ## Fun
 
