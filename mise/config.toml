@@ -22,6 +22,7 @@ zoxide = "latest"
 # zoxide's cdi and cd <Space><Tab> pick a folder with fzf
 fzf = "latest"
 starship = "latest"
+direnv = "latest"
 
 # Rust replacements for classic tools
 bat = "latest"

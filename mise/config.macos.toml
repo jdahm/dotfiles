@@ -10,7 +10,6 @@
 "brew:fish" = "latest"
 "brew:bash" = "latest"
 "brew:gawk" = "latest"
-"brew:direnv" = "latest"
 # psql and pg_dump. It's keg-only, so fish/config.fish adds it to PATH.
 "brew:libpq" = "latest"
 
