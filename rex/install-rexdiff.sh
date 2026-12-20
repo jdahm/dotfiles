@@ -8,5 +8,7 @@ set -eu
 brew list --cask rexdiff >/dev/null 2>&1 && exit 0
 
 brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff
+# Homebrew won't load casks from a third-party tap until you trust them
+brew trust --cask rednafi/rexdiff/rexdiff
 brew install --cask rexdiff
 rexdiff install
