@@ -9,3 +9,9 @@ helm = "latest"
 opentofu = "latest"
 neonctl = "latest"
 "npm:vercel" = "latest"
+
+# macOS apps. Linux has no Homebrew, so mise skips these there.
+[bootstrap.packages]
+# For aws ssm start-session
+"brew-cask:session-manager-plugin" = "latest"
+"brew-cask:openvpn-connect" = "latest"

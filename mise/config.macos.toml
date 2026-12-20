@@ -27,9 +27,6 @@
 "brew-cask:obsidian" = "latest"
 "brew-cask:1password" = "latest"
 "brew-cask:1password-cli" = "latest"
-# For aws ssm start-session
-"brew-cask:session-manager-plugin" = "latest"
-"brew-cask:openvpn-connect" = "latest"
 "brew-cask:spotify" = "latest"
 
 # Shell history. Not on Linux: its build needs a newer glibc than Ubuntu 22.04
