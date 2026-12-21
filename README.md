@@ -5,7 +5,10 @@ My config for fish, git, Helix, Zed, Ghostty and friends, on macOS and Linux.
 
 ## Setup
 
-First install Homebrew on macOS, or `apt install git curl build-essential` on Linux. Then:
+First install Homebrew on macOS, or `sudo apt install git curl build-essential wireguard`
+on Debian/Ubuntu Linux. WireGuard needs a system package and kernel support on
+Linux. On other distributions, install the package from [WireGuard’s instructions](https://www.wireguard.com/install/).
+Then:
 
 ```sh
 curl -fsSL https://mise.run | sh
@@ -14,6 +17,10 @@ curl -fsSL https://mise.run | sh
 
 It asks for your git name, email and signing key. Answer `agent` on a remote host to sign with the key in a forwarded SSH agent (start one from the Mac with `ragent HOST`), or `none` to skip signing for now and turn it on later with `mise vars git_signing_key=~/.ssh/id_ed25519.pub`.
 Run `mise bootstrap` again any time; it only does what's missing.
+
+On macOS, the WireGuard app installs from the Mac App Store through `mas`; sign in
+to the App Store first. Tunnel configurations and keys stay outside this repo.
+
 To build Helix, which takes a while, run `mise run install-helix`.
 
 ### Work machines

@@ -8,10 +8,14 @@
 "brew:gnupg" = "latest"
 "brew:pinentry-mac" = "latest"
 "brew:fish" = "latest"
+"brew:mas" = "latest"
 "brew:bash" = "latest"
 "brew:gawk" = "latest"
 # psql and pg_dump. It's keg-only, so fish/config.fish adds it to PATH.
 "brew:libpq" = "latest"
+
+# The official WireGuard app is distributed through the Mac App Store.
+"mas:1451685025" = "latest" # WireGuard
 
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:ghostty" = "latest"
