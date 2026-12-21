@@ -93,6 +93,7 @@ default = "~/.ssh/id_ed25519.pub"
 # Files to link, relative to this file. This folder itself is linked to
 # ~/.config/mise by `mise bootstrap --config-dir mise`.
 [dotfiles]
+"~/.config/mise/miserc.toml" = "../mise/miserc.toml"
 "~/.config/helix/config.toml" = "../helix/config.toml"
 "~/.config/helix/languages.toml" = "../helix/languages.toml"
 "~/.config/starship.toml" = "../starship/starship.toml"

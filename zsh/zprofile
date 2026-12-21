@@ -18,5 +18,6 @@ fi
 
 # Tools from ~/.config/mise/config.toml, through shims. This goes last so the shims come first in PATH.
 if [ -x "$HOME/.local/bin/mise" ]; then
+  export MISE_AUTO_ENV=true
   eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
 fi
