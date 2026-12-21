@@ -21,6 +21,10 @@ Run `mise bootstrap` again any time; it only does what's missing.
 On macOS, the WireGuard app installs from the Mac App Store through `mas`; sign in
 to the App Store first. Tunnel configurations and keys stay outside this repo.
 
+On Linux, bootstrap installs [Rex Server](https://www.superlogical.com/rex/docs/linux/installation)
+for your account and enables it at boot on systemd hosts. Connect from the Mac
+with `ssh://user@host`. Run `mise run install-rex` to reapply its service setup.
+
 To build Helix, which takes a while, run `mise run install-helix`.
 
 ### Work machines
@@ -52,6 +56,7 @@ These files stay on the machine and aren't part of this repo.
 ## Updating
 
 `mise self-update` first, since `mise upgrade` doesn't update mise itself. Then `mise upgrade` for the tools, `mise bootstrap packages upgrade` for the macOS apps, and `claude update` for Claude Code. Helix builds a pinned commit; change it in `helix/install.sh` and run `mise run install-helix` again.
-New releases wait 3 days before mise installs them.
+To update the Linux Rex server, run `curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --user`.
+New releases managed by mise wait 3 days before installation.
 
 Tools I might want again are in `extra-tools.md`. Per-machine fish config goes in `~/.config/fish/local.fish`.
