@@ -58,3 +58,15 @@ atuin = "latest"
 "Workspace.lightThemeID" = "merino-light"
 # Off: Pi draws its cursor as a colored cell at column 0, which would spill into the padding
 "Workspace.terminalPaddingColor" = "background"
+"Workspace.terminalStartupCommand" = "/opt/homebrew/bin/fish"
+"Workspace.terminalCopyOnSelect" = true
+"Workspace.terminalSmoothScrolling" = false
+"Workspace.smoothResizeEnabled" = false
+"Workspace.interfaceStyle" = "useTheme"
+"Workspace.tabStyle" = "vertical"
+"Workspace.tabIconTintMode" = "off"
+"Workspace.sidebarPosition" = "left"
+"Workspace.sidebarShowsActivity" = false
+"Workspace.inactivePaneFadeMode" = "both"
+"Workspace.usesStandardInactiveWindowPaneStyles" = true
+"rex.agents.names-sessions" = false
