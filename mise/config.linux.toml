@@ -8,6 +8,10 @@
 [dotfiles]
 "~/.bashrc/mise" = { line = 'eval "$(~/.local/bin/mise activate bash)"' }
 
+# Rex always starts the account's login shell, which stays bash. Switch to fish only
+# in the shell that Rex itself starts. Every other bash is left alone.
+"~/.bashrc/rex-fish" = { line = 'if [[ $(</proc/$PPID/comm) == rex && -z $BASH_EXECUTION_STRING ]] && command -v fish >/dev/null; then exec fish -l; fi' }
+
 # GitHub's SSH host keys, from https://api.github.com/meta, so the first git
 # push on a new host doesn't stop to ask whether to trust github.com
 "~/.ssh/known_hosts/github-ed25519" = { line = "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" }
