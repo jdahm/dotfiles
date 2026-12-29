@@ -38,16 +38,24 @@ On an existing setup, run `mise install neovim tree-sitter` and
 in a shell with mise active. Neovim installs its plugins on first launch.
 
 Use `Space f` for files, `Space /` to search their contents, `Space b` for open
-buffers, and `Space e` for the file browser. In code, use `gd` for definitions,
+buffers, and `Space e` for the Oil file browser. In code, use `gd` for definitions,
 `grr` for references, `K` for hover, `grn` for rename, `gra` for code actions,
 `Space s` for document symbols, and `Space d` for diagnostics. Use `Ctrl-Space`
 in insert mode to request completion and `Space =` to format the buffer.
+
+Open a directory with `nvim .` or `Space e`. In Oil, press `Enter` to open an
+entry and `-` to go up a directory. Edit filenames in the buffer and use `:w`
+to apply your changes.
 
 Pause after pressing `Space` to see the available shortcuts. Use `ys`, `cs`,
 and `ds` to add, change, and delete surrounding quotes or brackets.
 
 For Tree-sitter highlighting, run `:TSInstall go rust python javascript typescript tsx`
 once from Neovim. Run `:TSUpdate` after updating the Tree-sitter plugin.
+With the parsers installed, use `af` and `if` for a whole function or its body,
+and `ac` and `ic` for a whole class or its body where supported. Use them in
+Visual mode or after an operator, as in `yaf` to copy a function. Jump between
+functions with `[m` and `]m`, and between classes with `[[` and `]]`.
 
 ### Work machines
 

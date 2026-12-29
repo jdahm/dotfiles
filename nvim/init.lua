@@ -13,7 +13,6 @@ vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Leave insert mode" })
 vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
-vim.keymap.set("n", "<leader>e", "<Cmd>Explore<CR>", { desc = "Browse files" })
 
 vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
@@ -24,10 +23,15 @@ vim.pack.add({
   "https://github.com/folke/which-key.nvim",
   "https://github.com/nvim-mini/mini.surround",
   "https://github.com/nvim-treesitter/nvim-treesitter",
+  "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
+  "https://github.com/stevearc/oil.nvim",
 })
 
 require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
 vim.cmd.colorscheme("kanagawa")
+
+require("oil").setup({ columns = {} })
+vim.keymap.set("n", "<leader>e", "<Cmd>Oil<CR>", { desc = "Browse files with Oil" })
 
 require("which-key").setup({
   icons = { mappings = false },
@@ -47,14 +51,40 @@ require("mini.surround").setup({
 
 vim.treesitter.language.register("javascript", "javascriptreact")
 vim.treesitter.language.register("tsx", "typescriptreact")
+require("nvim-treesitter-textobjects").setup({})
 
 vim.api.nvim_create_autocmd("FileType", {
-  desc = "Enable Tree-sitter highlighting when the parser is installed",
+  desc = "Enable Tree-sitter highlighting, text objects, and motions",
   pattern = { "go", "rust", "python", "javascript", "javascriptreact", "typescript", "typescriptreact" },
   callback = function(event)
     local language = vim.treesitter.language.get_lang(event.match)
-    if vim.treesitter.language.add(language) then
-      vim.treesitter.start(event.buf, language)
+    if not vim.treesitter.language.add(language) then
+      return
+    end
+    vim.treesitter.start(event.buf, language)
+
+    for _, binding in ipairs({
+      { "af", "@function.outer", "Around function" },
+      { "if", "@function.inner", "Inside function" },
+      { "ac", "@class.outer", "Around class" },
+      { "ic", "@class.inner", "Inside class" },
+    }) do
+      local key, capture, desc = unpack(binding)
+      vim.keymap.set({ "x", "o" }, key, function()
+        require("nvim-treesitter-textobjects.select").select_textobject(capture, "textobjects")
+      end, { buffer = event.buf, desc = desc })
+    end
+
+    for _, binding in ipairs({
+      { "]m", "goto_next_start", "@function.outer", "Next function" },
+      { "[m", "goto_previous_start", "@function.outer", "Previous function" },
+      { "]]", "goto_next_start", "@class.outer", "Next class" },
+      { "[[", "goto_previous_start", "@class.outer", "Previous class" },
+    }) do
+      local key, motion, capture, desc = unpack(binding)
+      vim.keymap.set({ "n", "x", "o" }, key, function()
+        require("nvim-treesitter-textobjects.move")[motion](capture, "textobjects")
+      end, { buffer = event.buf, desc = desc })
     end
   end,
 })
