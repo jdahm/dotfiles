@@ -1,5 +1,13 @@
-" Shared settings live in ~/.vimrc
-source ~/.vimrc
+let mapleader = " "
+
+set number
+set scrolloff=5
+set incsearch
+set hlsearch
+set ignorecase smartcase
+set clipboard+=unnamed
+
+inoremap jk <Esc>
 
 " IDE-only options
 set idearefactormode=keep
@@ -18,7 +26,7 @@ set exchange           " cx
 " Which-Key (needs the "Which-Key" plugin from the Marketplace)
 set which-key
 " Wait 2 seconds for the next key, so there is time to read the popup.
-" notimeout would wait forever, which also holds back a typed j (see jk in ~/.vimrc)
+" notimeout would wait forever, which also holds back a typed j (see jk above)
 set timeoutlen=2000
 
 " Let Vim own these instead of the IDE (C-o is "Override Methods" by default)

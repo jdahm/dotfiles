@@ -1,6 +1,6 @@
 # dotfiles
 
-My config for fish, git, Helix, Zed, Ghostty and friends, on macOS and Linux.
+My config for fish, git, Helix, Neovim, Zed, Ghostty and friends, on macOS and Linux.
 [mise](https://mise.jdx.dev) links the files into place and installs everything.
 
 ## Setup
@@ -26,6 +26,18 @@ for your account and enables it at boot on systemd hosts. Connect from the Mac
 with `ssh://user@host`. Run `mise run install-rex` to reapply its service setup.
 
 To build Helix, which takes a while, run `mise run install-helix`.
+
+### Neovim
+
+On an existing setup, run `mise install neovim` and
+`mise dot apply ~/.config/nvim/init.lua`. Open `nvim` from the project directory
+in a shell with mise active. Neovim installs its plugins on first launch.
+
+Use `Space f` for files, `Space /` to search their contents, `Space b` for open
+buffers, and `Space e` for the file browser. In code, use `gd` for definitions,
+`grr` for references, `K` for hover, `grn` for rename, `gra` for code actions,
+`Space s` for document symbols, and `Space d` for diagnostics. Use `Ctrl-Space`
+in insert mode to request completion and `Space =` to format the buffer.
 
 ### Work machines
 
