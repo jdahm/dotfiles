@@ -1,0 +1,4 @@
+# Loaded by the install-helix task.
+[dotfiles]
+"~/.config/helix/config.toml" = "../helix/config.toml"
+"~/.config/helix/languages.toml" = "../helix/languages.toml"

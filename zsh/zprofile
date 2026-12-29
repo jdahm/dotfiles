@@ -21,3 +21,6 @@ if [ -x "$HOME/.local/bin/mise" ]; then
   export MISE_AUTO_ENV=true
   eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
 fi
+
+export EDITOR=nvim
+export VISUAL=nvim

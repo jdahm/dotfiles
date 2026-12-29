@@ -7,6 +7,7 @@ node = "latest"
 rust = { version = "latest", components = "rust-analyzer" }
 uv = "latest"
 neovim = "latest"
+tree-sitter = "latest"
 
 gh = "latest"
 git-town = "latest"
@@ -63,6 +64,8 @@ taplo = "latest"
 "npm:fish-lsp" = "latest"
 
 [env]
+EDITOR = "nvim"
+VISUAL = "nvim"
 # pi update would reinstall pi with npm instead of going through mise
 PI_SELF_UPDATE_COMMAND = "mise upgrade pi"
 
@@ -94,8 +97,6 @@ default = "~/.ssh/id_ed25519.pub"
 # Files to link, relative to this file. This folder itself is linked to
 # ~/.config/mise by `mise bootstrap --config-dir mise`.
 [dotfiles]
-"~/.config/helix/config.toml" = "../helix/config.toml"
-"~/.config/helix/languages.toml" = "../helix/languages.toml"
 "~/.config/starship.toml" = "../starship/starship.toml"
 "~/.config/nvim/init.lua" = "../nvim/init.lua"
 "~/.ideavimrc" = "../ideavim/ideavimrc"
@@ -122,7 +123,9 @@ run = [
   "~/dotfiles/rex/install-rexdiff.sh",
 ]
 
-# Helix from source takes a while, so it's not part of bootstrap. Run it with
-# `mise run install-helix`, and again after changing the commit in the script.
 [tasks.install-helix]
-run = "~/dotfiles/helix/install.sh"
+description = "Build Helix from source and link its config"
+run = [
+  "~/dotfiles/helix/install.sh",
+  "mise -E helix dot apply ~/.config/helix/config.toml ~/.config/helix/languages.toml",
+]

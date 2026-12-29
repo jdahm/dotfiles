@@ -1,6 +1,8 @@
 vim.g.mapleader = " "
 
 vim.opt.number = true
+vim.opt.signcolumn = "yes"
+vim.opt.undofile = true
 vim.opt.scrolloff = 5
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
@@ -19,10 +21,43 @@ vim.pack.add({
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/rebelot/kanagawa.nvim",
+  "https://github.com/folke/which-key.nvim",
+  "https://github.com/nvim-mini/mini.surround",
+  "https://github.com/nvim-treesitter/nvim-treesitter",
 })
 
 require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
 vim.cmd.colorscheme("kanagawa")
+
+require("which-key").setup({
+  icons = { mappings = false },
+  spec = { { "<leader>g", group = "Git" } },
+})
+
+require("mini.surround").setup({
+  mappings = {
+    add = "ys",
+    delete = "ds",
+    replace = "cs",
+    find = "",
+    find_left = "",
+    highlight = "",
+  },
+})
+
+vim.treesitter.language.register("javascript", "javascriptreact")
+vim.treesitter.language.register("tsx", "typescriptreact")
+
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Enable Tree-sitter highlighting when the parser is installed",
+  pattern = { "go", "rust", "python", "javascript", "javascriptreact", "typescript", "typescriptreact" },
+  callback = function(event)
+    local language = vim.treesitter.language.get_lang(event.match)
+    if vim.treesitter.language.add(language) then
+      vim.treesitter.start(event.buf, language)
+    end
+  end,
+})
 
 local fzf = require("fzf-lua")
 fzf.register_ui_select()

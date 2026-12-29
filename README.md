@@ -25,11 +25,15 @@ On Linux, bootstrap installs [Rex Server](https://www.superlogical.com/rex/docs/
 for your account and enables it at boot on systemd hosts. Connect from the Mac
 with `ssh://user@host`. Run `mise run install-rex` to reapply its service setup.
 
-To build Helix, which takes a while, run `mise run install-helix`.
+Helix is optional. Run `mise run install-helix` to build it from source and
+link its config.
 
 ### Neovim
 
-On an existing setup, run `mise install neovim` and
+Neovim is the default editor. In fish, `rge` and `sge` open selected matches in
+Neovim. Use `:cnext` and `:cprev` to jump between the matches.
+
+On an existing setup, run `mise install neovim tree-sitter` and
 `mise dot apply ~/.config/nvim/init.lua`. Open `nvim` from the project directory
 in a shell with mise active. Neovim installs its plugins on first launch.
 
@@ -38,6 +42,12 @@ buffers, and `Space e` for the file browser. In code, use `gd` for definitions,
 `grr` for references, `K` for hover, `grn` for rename, `gra` for code actions,
 `Space s` for document symbols, and `Space d` for diagnostics. Use `Ctrl-Space`
 in insert mode to request completion and `Space =` to format the buffer.
+
+Pause after pressing `Space` to see the available shortcuts. Use `ys`, `cs`,
+and `ds` to add, change, and delete surrounding quotes or brackets.
+
+For Tree-sitter highlighting, run `:TSInstall go rust python javascript typescript tsx`
+once from Neovim. Run `:TSUpdate` after updating the Tree-sitter plugin.
 
 ### Work machines
 

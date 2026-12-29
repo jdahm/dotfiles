@@ -27,10 +27,9 @@ if command -qs mise
     end
 end
 
-if command -qs hx
-    set -gx EDITOR hx
-    set -gx VISUAL hx
-end
+# Also set these in fish -c, which activates mise in shims-only mode.
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 
 # ripgrep only reads a config file when this points to one
 set -gx RIPGREP_CONFIG_PATH ~/.config/ripgrep/config
@@ -56,10 +55,6 @@ if status is-interactive
 
     if command -qs brew
         abbr --add brew-update mise bootstrap packages upgrade
-    end
-
-    if command -qs hx
-        abbr --add --position command e hx
     end
 
     # Rust replacements: type the classic name, get the new tool
