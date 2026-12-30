@@ -34,10 +34,12 @@
 "brew-cask:tailscale-app" = "latest"
 "brew-cask:spotify" = "latest"
 
+[tools]
 # Shell history. Not on Linux: its build needs a newer glibc than Ubuntu 22.04
 # has, and without sync its history stays on one machine anyway.
-[tools]
 atuin = "latest"
+# Use Cargo so mise can lock the macOS release without a binary download URL.
+"cargo:eza" = "latest"
 
 # Files to link, relative to this file
 [dotfiles]

@@ -75,7 +75,15 @@ These files stay on the machine and aren't part of this repo.
 
 ## Updating
 
-`mise self-update` first, since `mise upgrade` doesn't update mise itself. Then `mise upgrade` for the tools, `mise bootstrap packages upgrade` for the macOS apps, and `claude update` for Claude Code. Helix builds a pinned commit; change it in `helix/install.sh` and run `mise run install-helix` again.
+After pulling, run `mise dot apply` to apply config changes and `mise install --locked`
+to sync tools to the committed versions on Linux ARM64, Linux x64, or Apple Silicon.
+Use `mise bootstrap` for work machines with additional tools.
+
+Run `mise lock --global --bump` to advance the tool versions. Review and commit
+the public lockfiles and their dependency files in `mise/locks/`.
+Use `mise self-update` for mise itself, `mise bootstrap packages upgrade` for the
+macOS apps, and `claude update` for Claude Code. Helix builds a pinned commit. To
+update it, change the commit in `helix/install.sh` and run `mise run install-helix`.
 To update the Linux Rex server, run `curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh -s -- --user`.
 New releases managed by mise wait 3 days before installation.
 
