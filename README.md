@@ -33,7 +33,7 @@ link its config.
 Neovim is the default editor. In fish, `rge` and `sge` open selected matches in
 Neovim. Use `:cnext` and `:cprev` to jump between the matches.
 
-On an existing setup, run `mise install neovim tree-sitter` and
+On an existing setup, run `mise install neovim tree-sitter yazi` and
 `mise dot apply ~/.config/nvim/init.lua`. Open `nvim` from the project directory
 in a shell with mise active. Neovim installs its plugins on first launch.
 
@@ -46,6 +46,9 @@ in insert mode to request completion and `Space =` to format the buffer.
 Open a directory with `nvim .` or `Space e`. In Oil, press `Enter` to open an
 entry and `-` to go up a directory. Edit filenames in the buffer and use `:w`
 to apply your changes.
+
+Use `Space y` to open Yazi at the current file. Press `Enter` to open a file in
+the current Neovim session or `F1` to see Yazi's shortcuts.
 
 Pause after pressing `Space` to see the available shortcuts. Use `ys`, `cs`,
 and `ds` to add, change, and delete surrounding quotes or brackets.

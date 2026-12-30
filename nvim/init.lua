@@ -25,6 +25,8 @@ vim.pack.add({
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
   "https://github.com/stevearc/oil.nvim",
+  "https://github.com/nvim-lua/plenary.nvim", -- Required by yazi.nvim.
+  "https://github.com/mikavilpas/yazi.nvim",
 })
 
 require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
@@ -32,6 +34,9 @@ vim.cmd.colorscheme("kanagawa")
 
 require("oil").setup({ columns = {} })
 vim.keymap.set("n", "<leader>e", "<Cmd>Oil<CR>", { desc = "Browse files with Oil" })
+
+require("yazi").setup({ open_for_directories = false })
+vim.keymap.set("n", "<leader>y", "<Cmd>Yazi<CR>", { desc = "Browse files with Yazi" })
 
 require("which-key").setup({
   icons = { mappings = false },
