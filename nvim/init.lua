@@ -20,22 +20,26 @@ vim.keymap.set("n", "<leader>u", function()
   vim.cmd.Undotree()
 end, { desc = "Toggle undo tree" })
 
+local release = vim.version.range
+
 vim.pack.add({
-  "https://github.com/neovim/nvim-lspconfig",
+  { src = "https://github.com/neovim/nvim-lspconfig", version = release("^2.14.0") },
   "https://github.com/ibhagwan/fzf-lua",
+  -- Keep the fixes for Neovim's final-newline handling and Oil's file permissions.
   "https://github.com/stevearc/conform.nvim",
-  "https://github.com/lewis6991/gitsigns.nvim",
+  "https://github.com/stevearc/oil.nvim",
+  { src = "https://github.com/lewis6991/gitsigns.nvim", version = release("^2.1.0") },
   "https://github.com/rebelot/kanagawa.nvim",
-  "https://github.com/folke/which-key.nvim",
-  "https://github.com/nvim-mini/mini.surround",
-  "https://github.com/nvim-mini/mini.splitjoin",
+  { src = "https://github.com/folke/which-key.nvim", version = release("^3.17.0") },
+  { src = "https://github.com/nvim-mini/mini.surround", version = release("~0.19.0") },
+  { src = "https://github.com/nvim-mini/mini.splitjoin", version = release("~0.19.0") },
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
-  "https://github.com/stevearc/oil.nvim",
-  "https://github.com/vim-test/vim-test",
-  "https://github.com/esmuellert/codediff.nvim",
+  { src = "https://github.com/vim-test/vim-test", version = release("^3.11.0") },
+  { src = "https://github.com/esmuellert/codediff.nvim", version = release("^4.2.2") },
+  -- Keep the popup lifecycle fixes made since nui.nvim's last release.
   "https://github.com/MunifTanjim/nui.nvim",
-  "https://github.com/georgeguimaraes/review.nvim",
+  { src = "https://github.com/georgeguimaraes/review.nvim", version = release("^1.14.1") },
 })
 
 require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
