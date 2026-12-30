@@ -32,6 +32,9 @@ vim.pack.add({
   "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
   "https://github.com/stevearc/oil.nvim",
   "https://github.com/vim-test/vim-test",
+  "https://github.com/esmuellert/codediff.nvim",
+  "https://github.com/MunifTanjim/nui.nvim",
+  "https://github.com/georgeguimaraes/review.nvim",
 })
 
 require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
@@ -143,6 +146,9 @@ require("gitsigns").setup({
     vim.keymap.set("n", "<leader>gp", gitsigns.preview_hunk, { buffer = bufnr, desc = "Preview Git hunk" })
   end,
 })
+
+require("review").setup()
+vim.keymap.set("n", "<leader>gr", "<Cmd>Review<CR>", { desc = "Review working tree" })
 
 vim.diagnostic.config({ severity_sort = true, virtual_text = { current_line = true } })
 

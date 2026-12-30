@@ -69,6 +69,10 @@ and its subpackages for a test file in a subdirectory.
 Mise config files get key and task completion, diagnostics, and task
 navigation from `mise lsp`.
 
+Press `Space g r` to review the working tree. In the diff, use `i` to add a
+comment on a line or visual selection, `r` to mark a file reviewed, and `C` to
+preview and copy the feedback as Markdown. Paste it into the agent's Rex pane.
+
 ### Work machines
 
 1. Turn on the work tools in `mise/config.work.toml`:
