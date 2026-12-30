@@ -2,8 +2,7 @@
   "plugins": {
     "codediff.nvim": {
       "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
-      "src": "https://github.com/esmuellert/codediff.nvim",
-      "version": "4.2.2 - 5.0.0"
+      "src": "https://github.com/esmuellert/codediff.nvim"
     },
     "conform.nvim": {
       "rev": "d016443b1275c990cb7b278777e1129ee403191f",
@@ -15,8 +14,7 @@
     },
     "gitsigns.nvim": {
       "rev": "a462f416e2ce4744531c6256252dee99a7d34a83",
-      "src": "https://github.com/lewis6991/gitsigns.nvim",
-      "version": "2.1.0 - 3.0.0"
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "kanagawa.nvim": {
       "rev": "bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
@@ -24,13 +22,11 @@
     },
     "mini.splitjoin": {
       "rev": "f40a3f239ced93213d7dd5ef9a4aee6f5df7f83d",
-      "src": "https://github.com/nvim-mini/mini.splitjoin",
-      "version": "0.19.0 - 0.20.0"
+      "src": "https://github.com/nvim-mini/mini.splitjoin"
     },
     "mini.surround": {
       "rev": "77f376bdebb3440ad13bc40b48062b29bccb7577",
-      "src": "https://github.com/nvim-mini/mini.surround",
-      "version": "0.19.0 - 0.20.0"
+      "src": "https://github.com/nvim-mini/mini.surround"
     },
     "nui.nvim": {
       "rev": "a2ef3bb6d871dc920af900fd653b8338f3339920",
@@ -38,8 +34,7 @@
     },
     "nvim-lspconfig": {
       "rev": "f196f193519c804a86a0bf84d31663c3e80f6625",
-      "src": "https://github.com/neovim/nvim-lspconfig",
-      "version": "2.14.0 - 3.0.0"
+      "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
       "rev": "799ee3486d9d11f809252d3674a621964c91d9c1",
@@ -55,18 +50,15 @@
     },
     "review.nvim": {
       "rev": "36de4cb8bc2899a596a55dc3e9dafe2839ebfe5e",
-      "src": "https://github.com/georgeguimaraes/review.nvim",
-      "version": "1.14.1 - 2.0.0"
+      "src": "https://github.com/georgeguimaraes/review.nvim"
     },
     "vim-test": {
       "rev": "d542dfb3f2092434a8a9fd33a719c3554a35398e",
-      "src": "https://github.com/vim-test/vim-test",
-      "version": "3.11.0 - 4.0.0"
+      "src": "https://github.com/vim-test/vim-test"
     },
     "which-key.nvim": {
       "rev": "fcbf4eea17cb299c02557d576f0d568878e354a4",
-      "src": "https://github.com/folke/which-key.nvim",
-      "version": "3.17.0 - 4.0.0"
+      "src": "https://github.com/folke/which-key.nvim"
     }
   }
 }

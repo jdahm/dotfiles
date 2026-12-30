@@ -2,7 +2,8 @@ vim.g.mapleader = " "
 
 vim.opt.number = true
 vim.opt.signcolumn = "yes"
-vim.opt.laststatus = 1
+vim.opt.laststatus = 3
+vim.opt.statusline = [[%<%f %h%m%r%=%{get(b:, 'gitsigns_head', '')} %l:%c ]]
 vim.opt.undofile = true
 vim.opt.scrolloff = 5
 vim.opt.ignorecase = true
@@ -13,6 +14,13 @@ vim.opt.colorcolumn = "90"
 vim.opt.termguicolors = true
 vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
+vim.filetype.add({
+  pattern = {
+    [".*/git/config"] = "gitconfig",
+    [".*/git/macos"] = "gitconfig",
+  },
+})
+
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Leave insert mode" })
 vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 vim.keymap.set("n", "<leader>u", function()
@@ -20,27 +28,27 @@ vim.keymap.set("n", "<leader>u", function()
   vim.cmd.Undotree()
 end, { desc = "Toggle undo tree" })
 
-local release = vim.version.range
-
 vim.pack.add({
-  { src = "https://github.com/neovim/nvim-lspconfig", version = release("^2.14.0") },
+  "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/ibhagwan/fzf-lua",
-  -- Keep the fixes for Neovim's final-newline handling and Oil's file permissions.
   "https://github.com/stevearc/conform.nvim",
-  "https://github.com/stevearc/oil.nvim",
-  { src = "https://github.com/lewis6991/gitsigns.nvim", version = release("^2.1.0") },
+  "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/rebelot/kanagawa.nvim",
-  { src = "https://github.com/folke/which-key.nvim", version = release("^3.17.0") },
-  { src = "https://github.com/nvim-mini/mini.surround", version = release("~0.19.0") },
-  { src = "https://github.com/nvim-mini/mini.splitjoin", version = release("~0.19.0") },
+  "https://github.com/folke/which-key.nvim",
+  "https://github.com/nvim-mini/mini.surround",
+  "https://github.com/nvim-mini/mini.splitjoin",
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
-  { src = "https://github.com/vim-test/vim-test", version = release("^3.11.0") },
-  { src = "https://github.com/esmuellert/codediff.nvim", version = release("^4.2.2") },
-  -- Keep the popup lifecycle fixes made since nui.nvim's last release.
+  "https://github.com/stevearc/oil.nvim",
+  "https://github.com/vim-test/vim-test",
+  "https://github.com/esmuellert/codediff.nvim",
   "https://github.com/MunifTanjim/nui.nvim",
-  { src = "https://github.com/georgeguimaraes/review.nvim", version = release("^1.14.1") },
+  "https://github.com/georgeguimaraes/review.nvim",
 })
+
+vim.api.nvim_create_user_command("PackUpdateAged", function(opts)
+  require("pack-update-aged").run(opts.args)
+end, { nargs = "?", desc = "Review plugin commits at least seven days old by default" })
 
 require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
 vim.cmd.colorscheme("kanagawa")
@@ -69,8 +77,6 @@ require("mini.surround").setup({
 
 require("mini.splitjoin").setup()
 
-vim.treesitter.language.register("javascript", "javascriptreact")
-vim.treesitter.language.register("tsx", "typescriptreact")
 require("nvim-treesitter-textobjects").setup({})
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -188,8 +194,6 @@ vim.lsp.config("rust_analyzer", {
   },
 })
 vim.lsp.config("mise", {
-  cmd = { "mise", "lsp" },
-  filetypes = { "toml" },
   root_dir = function(bufnr, on_dir)
     local path = vim.fs.normalize(vim.api.nvim_buf_get_name(bufnr))
     local name = vim.fs.basename(path)

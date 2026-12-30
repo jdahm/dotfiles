@@ -99,6 +99,7 @@ default = "~/.ssh/id_ed25519.pub"
 [dotfiles]
 "~/.config/starship.toml" = "../starship/starship.toml"
 "~/.config/nvim/init.lua" = "../nvim/init.lua"
+"~/.config/nvim/lua/pack-update-aged.lua" = "../nvim/lua/pack-update-aged.lua"
 "~/.config/nvim/nvim-pack-lock.json" = "../nvim/nvim-pack-lock.json"
 "~/.ideavimrc" = "../ideavim/ideavimrc"
 "~/.config/fish/config.fish" = "../fish/config.fish"

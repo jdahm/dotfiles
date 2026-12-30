@@ -34,7 +34,7 @@ Neovim is the default editor. In fish, `rge` and `sge` open selected matches in
 Neovim. Use `:cnext` and `:cprev` to jump between the matches.
 
 On an existing setup, run `mise install neovim tree-sitter` and
-`mise dot apply ~/.config/nvim/init.lua ~/.config/nvim/nvim-pack-lock.json`.
+`mise dot apply ~/.config/nvim/init.lua ~/.config/nvim/lua/pack-update-aged.lua ~/.config/nvim/nvim-pack-lock.json`.
 Open `nvim` from the project directory in a shell with mise active. Neovim
 installs plugins at the locked revisions on first launch.
 
@@ -42,10 +42,13 @@ If Neovim already generated a local lockfile before it was tracked here,
 back it up first, then rerun `mise dot apply --force ~/.config/nvim/nvim-pack-lock.json`
 and run `:packupdate ++lockfile` to sync the installed plugins.
 
-To update plugins, run `:packupdate`, review the changes, and write the update
-buffer. Test the updates and commit `nvim/nvim-pack-lock.json` with any config
-changes. On another machine, pull, restart Neovim, and run
-`:packupdate ++lockfile` to sync the installed plugins.
+Run `:PackUpdateAged` to fetch updates and review the newest commit on each
+plugin's branch whose Git committer date is at least seven days old.
+Use `:PackUpdateAged 14` to set a different minimum age in days.
+Write the review buffer to record the reviewed revisions in the lockfile.
+Restart Neovim and run `:packupdate ++lockfile` to apply them. Test the updates
+and commit `nvim/nvim-pack-lock.json`. On another machine, pull, restart Neovim,
+and run `:packupdate ++lockfile` to sync the installed plugins.
 
 Use `Space f` for files, `Space /` to search their contents, `Space b` for open
 buffers, and `Space e` for the Oil file browser. In code, use `gd` for definitions,
