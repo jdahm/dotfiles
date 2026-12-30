@@ -49,3 +49,6 @@ would change without changing it.
 
 Use Conventional Commits for commit subjects, such as
 `chore(mise): lock tools for Linux and Apple Silicon`.
+
+For signed commits or pushes from a Rex terminal, see
+[Forward an SSH agent through Rex](docs/rex-ssh-agent.md).

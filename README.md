@@ -15,7 +15,10 @@ curl -fsSL https://mise.run | sh
 MISE_AUTO_ENV=true ~/.local/bin/mise bootstrap --locked --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise --prompt-vars
 ```
 
-It asks for your git name, email and signing key. Answer `agent` on a remote host to sign with the key in a forwarded SSH agent (start one from the Mac with `ragent HOST`), or `none` to skip signing for now and turn it on later with `mise vars git_signing_key=~/.ssh/id_ed25519.pub`.
+It asks for your git name, email and signing key. Answer `agent` to
+[sign with an SSH agent forwarded through Rex](docs/rex-ssh-agent.md), or
+`none` to skip signing for now. To set a signing key later, run
+`mise vars git_signing_key=~/.ssh/id_ed25519.pub` and `mise dot apply ~/.config/git/identity`.
 Run `mise bootstrap --locked` again to reapply the full personal setup.
 For the additional work tools, see [Work machines](#work-machines).
 
