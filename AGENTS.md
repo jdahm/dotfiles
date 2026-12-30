@@ -44,3 +44,8 @@ Use `"latest"`, never a pinned version. Projects pin in their own mise.toml.
 
 `mise install --dry-run`, `mise dot diff` and `mise bootstrap plan` show what
 would change without changing it.
+
+## Commit messages
+
+Use Conventional Commits for commit subjects, such as
+`chore(mise): lock tools for Linux and Apple Silicon`.
