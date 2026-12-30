@@ -6,6 +6,7 @@ vim.opt.undofile = true
 vim.opt.scrolloff = 5
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+vim.opt.inccommand = "split"
 vim.opt.clipboard:append("unnamedplus")
 vim.opt.colorcolumn = "90"
 vim.opt.termguicolors = true
@@ -13,6 +14,10 @@ vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Leave insert mode" })
 vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+vim.keymap.set("n", "<leader>u", function()
+  vim.cmd.packadd("nvim.undotree")
+  vim.cmd.Undotree()
+end, { desc = "Toggle undo tree" })
 
 vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
@@ -22,9 +27,11 @@ vim.pack.add({
   "https://github.com/rebelot/kanagawa.nvim",
   "https://github.com/folke/which-key.nvim",
   "https://github.com/nvim-mini/mini.surround",
+  "https://github.com/nvim-mini/mini.splitjoin",
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
   "https://github.com/stevearc/oil.nvim",
+  "https://github.com/vim-test/vim-test",
 })
 
 require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
@@ -35,7 +42,10 @@ vim.keymap.set("n", "<leader>e", "<Cmd>Oil<CR>", { desc = "Browse files with Oil
 
 require("which-key").setup({
   icons = { mappings = false },
-  spec = { { "<leader>g", group = "Git" } },
+  spec = {
+    { "<leader>g", group = "Git" },
+    { "<leader>t", group = "Tests" },
+  },
 })
 
 require("mini.surround").setup({
@@ -48,6 +58,8 @@ require("mini.surround").setup({
     highlight = "",
   },
 })
+
+require("mini.splitjoin").setup()
 
 vim.treesitter.language.register("javascript", "javascriptreact")
 vim.treesitter.language.register("tsx", "typescriptreact")
@@ -113,6 +125,12 @@ vim.keymap.set("n", "<leader>=", function()
   conform.format({ async = true })
 end, { desc = "Format buffer" })
 
+vim.g["test#strategy"] = "neovim"
+vim.g["test#neovim#start_normal"] = 1
+vim.keymap.set("n", "<leader>tn", "<Cmd>TestNearest<CR>", { desc = "Run nearest test" })
+vim.keymap.set("n", "<leader>tf", "<Cmd>TestFile<CR>", { desc = "Run tests for current file" })
+vim.keymap.set("n", "<leader>tl", "<Cmd>TestLast<CR>", { desc = "Rerun last test command" })
+
 require("gitsigns").setup({
   on_attach = function(bufnr)
     local gitsigns = require("gitsigns")
@@ -126,7 +144,7 @@ require("gitsigns").setup({
   end,
 })
 
-vim.diagnostic.config({ severity_sort = true, virtual_text = true })
+vim.diagnostic.config({ severity_sort = true, virtual_text = { current_line = true } })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(event)

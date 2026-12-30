@@ -49,6 +49,8 @@ to apply your changes.
 
 Pause after pressing `Space` to see the available shortcuts. Use `ys`, `cs`,
 and `ds` to add, change, and delete surrounding quotes or brackets.
+Press `gS` inside an argument list to split it across lines or join it back
+into one line. Use `Space u` to browse undo history.
 
 For Tree-sitter highlighting, run `:TSInstall go rust python javascript typescript tsx`
 once from Neovim. Run `:TSUpdate` after updating the Tree-sitter plugin.
@@ -56,6 +58,13 @@ With the parsers installed, use `af` and `if` for a whole function or its body,
 and `ac` and `ic` for a whole class or its body where supported. Use them in
 Visual mode or after an operator, as in `yaf` to copy a function. Jump between
 functions with `[m` and `]m`, and between classes with `[[` and `]]`.
+
+Save your changes before running tests. Use `Space t n` for the test under the
+cursor, `Space t f` for the current test file, and `Space t l` to repeat the last
+test command. The output opens in a terminal split. Close it with `:close`.
+For Go, the nearest test uses a `-run` filter within its package. File scope
+runs the root package for a root-level test file, or the containing package
+and its subpackages for a test file in a subdirectory.
 
 ### Work machines
 
