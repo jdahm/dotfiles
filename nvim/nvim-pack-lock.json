@@ -12,6 +12,10 @@
       "rev": "14d424a8b8a1deae8fa85f2c19c75a01a09b9cb8",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
+    "gitlinker.nvim": {
+      "rev": "d5bbd0861dbc242ad885aabb18f00551efc4f613",
+      "src": "https://github.com/linrongbin16/gitlinker.nvim"
+    },
     "gitsigns.nvim": {
       "rev": "a462f416e2ce4744531c6256252dee99a7d34a83",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
