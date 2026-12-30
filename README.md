@@ -66,6 +66,9 @@ For Go, the nearest test uses a `-run` filter within its package. File scope
 runs the root package for a root-level test file, or the containing package
 and its subpackages for a test file in a subdirectory.
 
+Mise config files get key and task completion, diagnostics, and task
+navigation from `mise lsp`.
+
 ### Work machines
 
 1. Turn on the work tools in `mise/config.work.toml`:

@@ -174,4 +174,21 @@ vim.lsp.config("rust_analyzer", {
     },
   },
 })
-vim.lsp.enable({ "gopls", "rust_analyzer", "ty", "ruff", "tsc" })
+vim.lsp.config("mise", {
+  cmd = { "mise", "lsp" },
+  filetypes = { "toml" },
+  root_dir = function(bufnr, on_dir)
+    local path = vim.fs.normalize(vim.api.nvim_buf_get_name(bufnr))
+    local name = vim.fs.basename(path)
+    if name:match("^%.?mise%.toml$")
+      or name:match("^%.?mise%..+%.toml$")
+      or path:match("/%.?mise/config%.toml$")
+      or path:match("/%.?mise/config%..+%.toml$")
+      or path:match("/%.?mise/conf%.d/[^/]+%.toml$")
+    then
+      on_dir(vim.fs.dirname(path))
+    end
+  end,
+})
+
+vim.lsp.enable({ "gopls", "rust_analyzer", "ty", "ruff", "tsc", "mise" })
