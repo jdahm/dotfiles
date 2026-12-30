@@ -19,9 +19,17 @@ set clipboard+=ideaput
 set surround           " ys/cs/ds
 set commentary         " gc / gcc
 set argtextobj         " ia / aa
+set functextobj        " am / im
+set classtextobj       " ac
 set textobj-entire     " ie / ae
 set highlightedyank
 set exchange           " cx
+
+" Match Neovim's function text objects.
+xmap af am
+omap af am
+xmap if im
+omap if im
 
 " Which-Key (needs the "Which-Key" plugin from the Marketplace)
 set which-key
@@ -37,6 +45,7 @@ sethandler <C-f> a:vim
 sethandler <C-b> a:vim
 sethandler <C-a> a:vim
 sethandler <C-k> a:vim
+sethandler <C-w> n:vim
 
 " Jump through the IDE's navigation history, across files
 nmap <C-o> <Action>(Back)
@@ -53,14 +62,28 @@ nmap gri <Action>(GotoImplementation)
 nmap grt <Action>(GotoTypeDeclaration)
 nmap grn <Action>(RenameElement)
 nmap gra <Action>(ShowIntentionActions)
+nmap K <Action>(QuickJavaDoc)
+nmap [m <Action>(MethodUp)
+nmap ]m <Action>(MethodDown)
 nmap [d <Action>(GotoPreviousError)
 nmap ]d <Action>(GotoNextError)
+nmap <C-w>d <Action>(ShowErrorDescription)
+nmap [h <Action>(VcsShowPrevChangeMarker)
+nmap ]h <Action>(VcsShowNextChangeMarker)
 nmap [c <Action>(VcsShowPrevChangeMarker)
 nmap ]c <Action>(VcsShowNextChangeMarker)
 
 " Leader actions. Each label line names the key in the Which-Key popup.
 
 " Single keys
+nmap <leader>f <Action>(GotoFile)
+let g:WhichKeyDesc_find_file = "<leader>f Find file"
+nmap <leader>b <Action>(RecentFiles)
+let g:WhichKeyDesc_find_recent = "<leader>b Recent files"
+nmap <leader>e <Action>(ActivateProjectToolWindow)
+let g:WhichKeyDesc_explorer = "<leader>e Project files"
+nmap <leader>d <Action>(ActivateProblemsViewToolWindow)
+let g:WhichKeyDesc_diagnostics = "<leader>d Problems"
 nmap <leader>/ <Action>(FindInPath)
 let g:WhichKeyDesc_search = "<leader>/ Find in path"
 nmap <leader>s <Action>(FileStructurePopup)
@@ -69,25 +92,21 @@ nmap <leader>r <Action>(RenameElement)
 let g:WhichKeyDesc_r = "<leader>r Rename"
 nmap <leader>a <Action>(ShowIntentionActions)
 let g:WhichKeyDesc_a = "<leader>a Intention actions"
-nmap <leader>e <Action>(ShowErrorDescription)
-let g:WhichKeyDesc_e = "<leader>e Show error"
 nmap <leader>k <Action>(QuickJavaDoc)
 let g:WhichKeyDesc_k = "<leader>k Quick docs"
+nmap <leader>= <Action>(ReformatCode)
+let g:WhichKeyDesc_format = "<leader>= Reformat code"
 nmap <leader>l <Action>(ReformatCode)
 let g:WhichKeyDesc_l = "<leader>l Reformat code"
 
 " Find
-let g:WhichKeyDesc_find = "<leader>f Find"
-nmap <leader>ff <Action>(GotoFile)
-let g:WhichKeyDesc_find_file = "<leader>ff File"
-nmap <leader>fa <Action>(GotoAction)
-let g:WhichKeyDesc_find_action = "<leader>fa Action"
-nmap <leader>fr <Action>(RecentFiles)
-let g:WhichKeyDesc_find_recent = "<leader>fr Recent files"
-nmap <leader>fc <Action>(GotoClass)
-let g:WhichKeyDesc_find_class = "<leader>fc Class"
-nmap <leader>fs <Action>(GotoSymbol)
-let g:WhichKeyDesc_find_symbol = "<leader>fs Symbol"
+let g:WhichKeyDesc_find = "<leader>F Find more"
+nmap <leader>Fa <Action>(GotoAction)
+let g:WhichKeyDesc_find_action = "<leader>Fa Action"
+nmap <leader>Fc <Action>(GotoClass)
+let g:WhichKeyDesc_find_class = "<leader>Fc Class"
+nmap <leader>Fs <Action>(GotoSymbol)
+let g:WhichKeyDesc_find_symbol = "<leader>Fs Symbol"
 
 " Code
 let g:WhichKeyDesc_code = "<leader>c Code"
@@ -105,19 +124,19 @@ nmap <leader>cw <Action>(SurroundWith)
 let g:WhichKeyDesc_code_surround = "<leader>cw Surround with"
 
 " Run and debug
-let g:WhichKeyDesc_debug = "<leader>d Run/debug"
-nmap <leader>dr <Action>(RunClass)
-let g:WhichKeyDesc_debug_run = "<leader>dr Run"
-nmap <leader>dd <Action>(DebugClass)
-let g:WhichKeyDesc_debug_debug = "<leader>dd Debug"
-nmap <leader>dl <Action>(Rerun)
-let g:WhichKeyDesc_debug_rerun = "<leader>dl Rerun last"
-nmap <leader>ds <Action>(Stop)
-let g:WhichKeyDesc_debug_stop = "<leader>ds Stop"
-nmap <leader>db <Action>(ToggleLineBreakpoint)
-let g:WhichKeyDesc_debug_breakpoint = "<leader>db Toggle breakpoint"
-nmap <leader>dt <Action>(GotoTest)
-let g:WhichKeyDesc_debug_test = "<leader>dt Go to test"
+let g:WhichKeyDesc_debug = "<leader>D Run/debug"
+nmap <leader>Dr <Action>(RunClass)
+let g:WhichKeyDesc_debug_run = "<leader>Dr Run"
+nmap <leader>Dd <Action>(DebugClass)
+let g:WhichKeyDesc_debug_debug = "<leader>Dd Debug"
+nmap <leader>Dl <Action>(Rerun)
+let g:WhichKeyDesc_debug_rerun = "<leader>Dl Rerun last"
+nmap <leader>Ds <Action>(Stop)
+let g:WhichKeyDesc_debug_stop = "<leader>Ds Stop"
+nmap <leader>Db <Action>(ToggleLineBreakpoint)
+let g:WhichKeyDesc_debug_breakpoint = "<leader>Db Toggle breakpoint"
+nmap <leader>Dt <Action>(GotoTest)
+let g:WhichKeyDesc_debug_test = "<leader>Dt Go to test"
 
 " Git
 let g:WhichKeyDesc_git = "<leader>g Git"
