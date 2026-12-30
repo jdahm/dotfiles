@@ -5,9 +5,8 @@ My config for fish, git, Helix, Neovim, Zed, Ghostty and friends, on macOS and L
 
 ## Setup
 
-First install Homebrew on macOS, or `sudo apt install git curl build-essential wireguard`
-on Debian/Ubuntu Linux. WireGuard needs a system package and kernel support on
-Linux. On other distributions, install the package from [WireGuard’s instructions](https://www.wireguard.com/install/).
+First install Homebrew on macOS, or `sudo apt install git curl build-essential`
+on Debian/Ubuntu Linux.
 Then:
 
 ```sh
@@ -28,65 +27,23 @@ with `ssh://user@host`. Run `mise run install-rex` to reapply its service setup.
 Helix is optional. Run `mise run install-helix` to build it from source and
 link its config.
 
+### Optional WireGuard on Linux
+
+If this machine needs a WireGuard tunnel, run `sudo apt install wireguard` on
+Debian/Ubuntu. For other distributions, follow the
+[WireGuard installation instructions](https://www.wireguard.com/install/).
+Keep tunnel configurations and keys outside this repo.
+
 ### Neovim
 
-Neovim is the default editor. In fish, `rge` and `sge` open selected matches in
-Neovim. Use `:cnext` and `:cprev` to jump between the matches.
+Neovim is the default editor. Press `Space` and pause to see shortcuts in which-key.
 
-On an existing setup, run `mise install neovim tree-sitter` and
-`mise dot apply ~/.config/nvim/init.lua ~/.config/nvim/lua/pack-update-aged.lua ~/.config/nvim/nvim-pack-lock.json`.
-Open `nvim` from the project directory in a shell with mise active. Neovim
-installs plugins at the locked revisions on first launch.
-
-If Neovim already generated a local lockfile before it was tracked here,
-back it up first, then rerun `mise dot apply --force ~/.config/nvim/nvim-pack-lock.json`
-and run `:packupdate ++lockfile` to sync the installed plugins.
-
-Run `:PackUpdateAged` to fetch updates and review the newest commit on each
-plugin's branch whose Git committer date is at least seven days old.
-Use `:PackUpdateAged 14` to set a different minimum age in days.
-Write the review buffer to record the reviewed revisions in the lockfile.
-Restart Neovim and run `:packupdate ++lockfile` to apply them. Test the updates
-and commit `nvim/nvim-pack-lock.json`. On another machine, pull, restart Neovim,
-and run `:packupdate ++lockfile` to sync the installed plugins.
-
-Use `Space f` for files, `Space /` to search their contents, `Space b` for open
-buffers, and `Space e` for the Oil file browser. In code, use `gd` for definitions,
-`grr` for references, `K` for hover, `grn` for rename, `gra` for code actions,
-`Space s` for document symbols, and `Space d` for diagnostics. Use `Ctrl-Space`
-in insert mode to request completion and `Space =` to format the buffer.
-
-Open a directory with `nvim .` or `Space e`. In Oil, press `Enter` to open an
-entry and `-` to go up a directory. Edit filenames in the buffer and use `:w`
-to apply your changes.
-
-Pause after pressing `Space` to see the available shortcuts. Use `ys`, `cs`,
-and `ds` to add, change, and delete surrounding quotes or brackets.
-Press `gS` inside an argument list to split it across lines or join it back
-into one line. Use `Space u` to browse undo history.
-
-For Tree-sitter highlighting, run `:TSInstall go rust python javascript typescript tsx`
-once from Neovim. Run `:TSUpdate` after updating the Tree-sitter plugin.
-With the parsers installed, use `af` and `if` for a whole function or its body,
-and `ac` and `ic` for a whole class or its body where supported. Use them in
-Visual mode or after an operator, as in `yaf` to copy a function. Jump between
-functions with `[m` and `]m`, and between classes with `[[` and `]]`.
-
-Save your changes before running tests. Use `Space t n` for the test under the
-cursor, `Space t f` for the current test file, and `Space t l` to repeat the last
-test command. The output opens in a terminal split. Close it with `:close`.
-For Go, the nearest test uses a `-run` filter within its package. File scope
-runs the root package for a root-level test file, or the containing package
-and its subpackages for a test file in a subdirectory.
-
-Mise config files get key and task completion, diagnostics, and task
-navigation from `mise lsp`.
-
-Press `Space g r` to review the working tree or `Space g B` to pick a branch to
-review. Use `Space g s`, then enter a SHA or Git ref to review a specific commit.
-In the diff, use `i` to comment on a line or visual selection, `r` to mark a file
-reviewed, and `C` to preview and copy feedback as Markdown. Paste it into the
-agent's Rex pane.
+- Run `mise bootstrap` to install Neovim and link its config. The first launch
+  installs plugins at the locked revisions.
+- Install Tree-sitter parsers with `:TSInstall go rust python javascript typescript tsx`.
+- Review plugin updates with `:PackUpdateAged` (seven-day minimum by default).
+  Save the review buffer, restart Neovim, and run `:packupdate ++lockfile` to
+  apply the new revisions. Run the same command after pulling lockfile changes.
 
 ### Work machines
 
