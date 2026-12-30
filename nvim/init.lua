@@ -45,6 +45,8 @@ vim.pack.add({
   "https://github.com/esmuellert/codediff.nvim",
   "https://github.com/MunifTanjim/nui.nvim",
   "https://github.com/georgeguimaraes/review.nvim",
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/pwntester/octo.nvim",
 })
 
 vim.api.nvim_create_user_command("PackUpdateAged", function(opts)
@@ -166,6 +168,24 @@ require("review").setup()
 vim.keymap.set("n", "<leader>gr", "<Cmd>Review<CR>", { desc = "Review working tree" })
 vim.keymap.set("n", "<leader>gB", "<Cmd>Review branch<CR>", { desc = "Pick a branch to review" })
 vim.keymap.set("n", "<leader>gs", ":<C-u>Review commits<Space>", { desc = "Review a commit by SHA or ref" })
+
+require("octo").setup({
+  picker = "fzf-lua",
+  file_panel = { icons = false },
+})
+vim.keymap.set("n", "<leader>gP", function()
+  vim.ui.input({ prompt = "GitHub PR number: " }, function(input)
+    local number = vim.trim(input or "")
+    if number == "" then
+      return
+    end
+    if not number:match("^[1-9]%d*$") then
+      vim.notify("Enter a positive PR number", vim.log.levels.WARN)
+      return
+    end
+    vim.cmd.Octo({ "pr", "edit", number })
+  end)
+end, { desc = "Open GitHub PR by number" })
 
 vim.diagnostic.config({ severity_sort = true, virtual_text = { current_line = true } })
 vim.keymap.set("n", "<leader>D", function()
