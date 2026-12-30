@@ -69,9 +69,11 @@ and its subpackages for a test file in a subdirectory.
 Mise config files get key and task completion, diagnostics, and task
 navigation from `mise lsp`.
 
-Press `Space g r` to review the working tree. In the diff, use `i` to add a
-comment on a line or visual selection, `r` to mark a file reviewed, and `C` to
-preview and copy the feedback as Markdown. Paste it into the agent's Rex pane.
+Press `Space g r` to review the working tree or `Space g B` to pick a branch to
+review. Use `Space g s`, then enter a SHA or Git ref to review a specific commit.
+In the diff, use `i` to comment on a line or visual selection, `r` to mark a file
+reviewed, and `C` to preview and copy feedback as Markdown. Paste it into the
+agent's Rex pane.
 
 ### Work machines
 

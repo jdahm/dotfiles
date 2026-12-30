@@ -149,6 +149,8 @@ require("gitsigns").setup({
 
 require("review").setup()
 vim.keymap.set("n", "<leader>gr", "<Cmd>Review<CR>", { desc = "Review working tree" })
+vim.keymap.set("n", "<leader>gB", "<Cmd>Review branch<CR>", { desc = "Pick a branch to review" })
+vim.keymap.set("n", "<leader>gs", ":<C-u>Review commits<Space>", { desc = "Review a commit by SHA or ref" })
 
 vim.diagnostic.config({ severity_sort = true, virtual_text = { current_line = true } })
 
