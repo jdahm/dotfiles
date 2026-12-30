@@ -37,6 +37,8 @@ Keep tunnel configurations and keys outside this repo.
 ### Neovim
 
 Neovim is the default editor. Press `Space` and pause to see shortcuts in which-key.
+Diagnostic messages appear on the current line after a pause. Press `Space D` to
+read the full messages for the current line in a floating window.
 
 - Run `mise bootstrap` to install Neovim and link its config. The first launch
   installs plugins at the locked revisions.

@@ -164,6 +164,9 @@ vim.keymap.set("n", "<leader>gB", "<Cmd>Review branch<CR>", { desc = "Pick a bra
 vim.keymap.set("n", "<leader>gs", ":<C-u>Review commits<Space>", { desc = "Review a commit by SHA or ref" })
 
 vim.diagnostic.config({ severity_sort = true, virtual_text = { current_line = true } })
+vim.keymap.set("n", "<leader>D", function()
+  vim.diagnostic.open_float({ scope = "line" })
+end, { desc = "Show line diagnostics" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(event)
