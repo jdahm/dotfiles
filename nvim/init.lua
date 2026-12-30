@@ -2,6 +2,7 @@ vim.g.mapleader = " "
 
 vim.opt.number = true
 vim.opt.signcolumn = "yes"
+vim.opt.laststatus = 1
 vim.opt.undofile = true
 vim.opt.scrolloff = 5
 vim.opt.ignorecase = true
