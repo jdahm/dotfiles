@@ -33,6 +33,7 @@ vim.pack.add({
   "https://github.com/ibhagwan/fzf-lua",
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
+  "https://github.com/NeogitOrg/neogit",
   "https://github.com/rebelot/kanagawa.nvim",
   "https://github.com/folke/which-key.nvim",
   "https://github.com/nvim-mini/mini.surround",
@@ -157,6 +158,9 @@ require("gitsigns").setup({
     vim.keymap.set("n", "<leader>gp", gitsigns.preview_hunk, { buffer = bufnr, desc = "Preview Git hunk" })
   end,
 })
+
+require("neogit").setup()
+vim.keymap.set("n", "<leader>gg", "<Cmd>Neogit<CR>", { desc = "Open Git status" })
 
 require("review").setup()
 vim.keymap.set("n", "<leader>gr", "<Cmd>Review<CR>", { desc = "Review working tree" })
