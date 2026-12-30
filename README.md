@@ -7,15 +7,17 @@ My config for fish, git, Helix, Neovim, Zed, Ghostty and friends, on macOS and L
 
 First install Homebrew on macOS, or `sudo apt install git curl build-essential`
 on Debian/Ubuntu Linux.
-Then:
+
+These commands set up a personal machine with the committed tool versions.
 
 ```sh
 curl -fsSL https://mise.run | sh
-MISE_AUTO_ENV=true ~/.local/bin/mise bootstrap --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise --prompt-vars
+MISE_AUTO_ENV=true ~/.local/bin/mise bootstrap --locked --from https://github.com/jdahm/dotfiles.git --from-dir ~/dotfiles --config-dir mise --prompt-vars
 ```
 
 It asks for your git name, email and signing key. Answer `agent` on a remote host to sign with the key in a forwarded SSH agent (start one from the Mac with `ragent HOST`), or `none` to skip signing for now and turn it on later with `mise vars git_signing_key=~/.ssh/id_ed25519.pub`.
-Run `mise bootstrap` again any time; it only does what's missing.
+Run `mise bootstrap --locked` again to reapply the full personal setup.
+For the additional work tools, see [Work machines](#work-machines).
 
 On macOS, the WireGuard app installs from the Mac App Store through `mas`; sign in
 to the App Store first. Tunnel configurations and keys stay outside this repo.
@@ -40,8 +42,8 @@ Neovim is the default editor. Press `Space` and pause to see shortcuts in which-
 Diagnostic messages appear on the current line after a pause. Press `Space D` to
 read the full messages for the current line in a floating window.
 
-- Run `mise bootstrap` to install Neovim and link its config. The first launch
-  installs plugins at the locked revisions.
+- Bootstrap installs Neovim and links its config. The first launch installs
+  plugins at the locked revisions.
 - Install Tree-sitter parsers with `:TSInstall go rust python javascript typescript tsx`.
 - Review plugin updates with `:PackUpdateAged` (seven-day minimum by default).
   Save the review buffer, restart Neovim, and run `:packupdate ++lockfile` to
@@ -54,6 +56,8 @@ read the full messages for the current line in a floating window.
    echo 'env = ["work"]' > ~/.config/mise/miserc.local.toml
    mise bootstrap
    ```
+   The work tools have no committed lockfile, so use plain `mise bootstrap` with
+   the work environment enabled.
 2. Make git use your work email in repos from your company's GitHub org. Create `~/.config/git/local`, with your org in place of `your-org`:
    ```ini
    [includeIf "hasconfig:remote.*.url:git@github.com:your-org/**"]
@@ -75,9 +79,12 @@ These files stay on the machine and aren't part of this repo.
 
 ## Updating
 
-After pulling, run `mise dot apply` to apply config changes and `mise install --locked`
-to sync tools to the committed versions on Linux ARM64, Linux x64, or Apple Silicon.
-Use `mise bootstrap` for work machines with additional tools.
+After pulling on Linux ARM64, Linux x64, or Apple Silicon, choose the command for what you want to apply.
+
+- Run `mise dot apply` for dotfiles only.
+- Run `mise install --locked` to sync tools to the committed versions on a personal machine.
+- Run `mise bootstrap --locked` to reapply the full personal setup, including host packages.
+- Run `mise bootstrap` to reapply the full setup with the work environment enabled.
 
 Run `mise lock --global --bump` to advance the tool versions. Review and commit
 the public lockfiles and their dependency files in `mise/locks/`.
