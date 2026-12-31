@@ -1,0 +1,22 @@
+{
+  "name": "dotfiles-pi-extensions",
+  "private": true,
+  "dependencies": {
+    "@narumitw/pi-lsp": "latest",
+    "@nicknisi/pi-ask-user-question": "latest",
+    "@nicknisi/pi-ast-grep": "latest",
+    "@nicknisi/pi-btw": "latest",
+    "@nicknisi/pi-compact-tools": "latest",
+    "@nicknisi/pi-composer": "latest",
+    "@nicknisi/pi-handoff": "latest",
+    "@nicknisi/pi-pin-last-prompt": "latest",
+    "@nicknisi/pi-save-md": "latest",
+    "@nicknisi/pi-session-name": "latest",
+    "@nicknisi/pi-stash": "latest",
+    "cc-safety-net": "latest",
+    "pi-acp-provider": "latest",
+    "pi-hashline-edit": "latest",
+    "pi-interactive-shell": "latest",
+    "pi-web-access": "latest"
+  }
+}

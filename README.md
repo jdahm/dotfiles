@@ -52,6 +52,21 @@ read the full messages for the current line in a floating window.
   Save the review buffer, restart Neovim, and run `:packupdate ++lockfile` to
   apply the new revisions. Run the same command after pulling lockfile changes.
 
+### Pi
+
+`mise bootstrap --locked` installs the Pi extensions from
+`pi/package-lock.json` and installs the Claude Code and Codex ACP adapters.
+Sign in locally with `claude auth login` and `codex login`, then start
+`mise exec -- pi` and choose `/model acp/claude` or `/model acp/codex`.
+
+Use `/spawn` for Interactive Shell, `/handoff <goal>` to prepare a prompt for a
+fresh session, and `/btw <question>` for a side question in the terminal UI.
+
+Run `mise run update-pi-extensions` to refresh the npm lockfile with a seven-day
+minimum release age. Review the diff, then run
+`mise exec -- npm --prefix ~/dotfiles/pi ci` to install the reviewed versions and
+restart Pi.
+
 ### Work machines
 
 1. Turn on the work tools in `mise/config.work.toml`:

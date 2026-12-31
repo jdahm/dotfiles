@@ -42,6 +42,8 @@ difftastic = "latest"
 # Coding agents
 pi = "latest"
 codex = "latest"
+"npm:@agentclientprotocol/claude-agent-acp" = "latest"
+"npm:@agentclientprotocol/codex-acp" = "latest"
 
 kubectl = "latest"
 k9s = "latest"
@@ -112,17 +114,32 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
 "~/.config/jj/config.toml" = { source = "../jj/config.toml.tera", mode = "template" }
 "~/.pi/agent/extensions" = { source = "../pi/extensions", mode = "symlink-each" }
-# Only the packages key: Pi writes its own state to the rest of settings.json
-"~/.pi/agent/settings.json/packages" = { source = "../pi/settings.json", merge = true }
+# Pi resolves package paths relative to its deployed settings file.
+"~/.pi/agent/dotfiles" = { source = "../pi", mode = "symlink" }
+# Merge the managed keys so Pi can write its own state to settings.json.
+"~/.pi/agent/settings.json/shared" = { source = "../pi/settings.json", merge = true }
+"~/.pi/agent/keybindings.json/stash" = { source = "../pi/keybindings.json", merge = true }
 
-# Installs that mise can't do: Claude Code, which updates itself in the
-# background, and rexdiff. `mise bootstrap` runs this every time, so each step
-# skips what's there.
+# Install Pi extensions from npm's lockfile, Claude Code from its own installer,
+# and rexdiff.
 [tasks.bootstrap]
 run = [
+  "npm --prefix ~/dotfiles/pi ci",
   "test -x ~/.local/bin/claude || curl -fsSL https://claude.ai/install.sh | bash",
   "~/dotfiles/rex/install-rexdiff.sh",
 ]
+
+[tasks.update-pi-extensions]
+description = "Refresh the npm lockfile for Pi extensions"
+dir = "~/dotfiles/pi"
+run = '''
+set -eu
+lock_dir=$(mktemp -d)
+trap 'rm -rf "$lock_dir"' EXIT
+cp package.json .npmrc "$lock_dir/"
+npm --prefix "$lock_dir" install --package-lock-only --min-release-age=7
+cp "$lock_dir/package-lock.json" package-lock.json
+'''
 
 [tasks.install-helix]
 description = "Build Helix from source and link its config"

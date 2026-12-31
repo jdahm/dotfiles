@@ -19,9 +19,16 @@ import { Key } from "@earendil-works/pi-tui";
 import { allStepsComplete, extractTodoItems, isSafeCommand, markCompletedSteps, type TodoItem } from "./utils.ts";
 
 // Tools
-const PLAN_MODE_TOOLS = ["read", "bash", "grep", "find", "ls", "questionnaire"];
+const PLAN_MODE_TOOLS = ["read", "bash", "grep", "find", "ls", "ask_user_question"];
 const NORMAL_MODE_TOOLS = ["read", "bash", "edit", "write"];
-const PLAN_MODE_DISABLED_TOOLS = new Set<string>(["edit", "write"]);
+const PLAN_MODE_DISABLED_TOOLS = new Set<string>([
+	"edit",
+	"write",
+	"lsp_fix",
+	"ast_rewrite",
+	"interactive_shell",
+	"enable_interactive_shell",
+]);
 const PLAN_MANAGED_TOOLS = new Set<string>([...PLAN_MODE_TOOLS, ...NORMAL_MODE_TOOLS]);
 
 interface PlanModeState {
@@ -219,7 +226,7 @@ Restrictions:
 - Other currently active tools remain available
 - Bash is restricted to an allowlist of read-only commands
 
-Ask clarifying questions using the questionnaire tool.
+Use the ask_user_question tool for clarifying questions when available. Otherwise, ask in chat.
 Use brave-search skill via bash for web research.
 
 Create a detailed numbered plan under a "Plan:" header:

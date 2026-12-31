@@ -1,6 +1,27 @@
 {
   "packages": [
-    "npm:pi-web-access",
-    "npm:cc-safety-net"
-  ]
+    "./dotfiles/node_modules/pi-web-access",
+    "./dotfiles/node_modules/cc-safety-net",
+    "./dotfiles/node_modules/pi-acp-provider",
+    "./dotfiles/node_modules/@narumitw/pi-lsp",
+    "./dotfiles/node_modules/pi-interactive-shell",
+    "./dotfiles/node_modules/pi-hashline-edit",
+    "./dotfiles/node_modules/@nicknisi/pi-ast-grep",
+    "./dotfiles/node_modules/@nicknisi/pi-ask-user-question",
+    "./dotfiles/node_modules/@nicknisi/pi-handoff",
+    "./dotfiles/node_modules/@nicknisi/pi-btw",
+    "./dotfiles/node_modules/@nicknisi/pi-compact-tools",
+    "./dotfiles/node_modules/@nicknisi/pi-composer",
+    "./dotfiles/node_modules/@nicknisi/pi-pin-last-prompt",
+    "./dotfiles/node_modules/@nicknisi/pi-session-name",
+    "./dotfiles/node_modules/@nicknisi/pi-save-md",
+    "./dotfiles/node_modules/@nicknisi/pi-stash"
+  ],
+  "acp": {
+    "autoApproveTools": false,
+    "agents": {
+      "claude": { "command": "claude-agent-acp", "name": "Claude Code" },
+      "codex": { "command": "codex-acp", "name": "Codex" }
+    }
+  }
 }
