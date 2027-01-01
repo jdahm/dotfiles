@@ -97,15 +97,19 @@ default = "~/.ssh/id_ed25519.pub"
 
 # Files to link, relative to this file. This folder itself is linked to
 # ~/.config/mise by `mise bootstrap --config-dir mise`.
+# The symlink-each sources use local aliases because mise can resolve ".."
+# against ~/.config when recording state through the symlinked config directory.
 [dotfiles]
 "~/.config/starship.toml" = "../starship/starship.toml"
+"~/.config/helix/config.toml" = "../helix/config.toml"
+"~/.config/helix/languages.toml" = "../helix/languages.toml"
 "~/.config/nvim/init.lua" = "../nvim/init.lua"
 "~/.config/nvim/lua/pack-update-aged.lua" = "../nvim/lua/pack-update-aged.lua"
 "~/.config/nvim/nvim-pack-lock.json" = "../nvim/nvim-pack-lock.json"
 "~/.ideavimrc" = "../ideavim/ideavimrc"
 "~/.config/fish/config.fish" = "../fish/config.fish"
-"~/.config/fish/functions" = { source = "../fish/functions", mode = "symlink-each" }
-"~/.config/fish/completions" = { source = "../fish/completions", mode = "symlink-each" }
+"~/.config/fish/functions" = { source = "fish/functions", mode = "symlink-each" }
+"~/.config/fish/completions" = { source = "fish/completions", mode = "symlink-each" }
 "~/.zprofile" = "../zsh/zprofile"
 "~/.config/ripgrep/config" = "../ripgrep/config"
 "~/.config/tealdeer/config.toml" = "../tealdeer/config.toml"
@@ -113,7 +117,7 @@ default = "~/.ssh/id_ed25519.pub"
 "~/.config/git/ignore" = "../git/ignore"
 "~/.config/git/identity" = { source = "../git/identity.tera", mode = "template" }
 "~/.config/jj/config.toml" = { source = "../jj/config.toml.tera", mode = "template" }
-"~/.pi/agent/extensions" = { source = "../pi/extensions", mode = "symlink-each" }
+"~/.pi/agent/extensions" = { source = "pi/extensions", mode = "symlink-each" }
 # Pi resolves package paths relative to its deployed settings file.
 "~/.pi/agent/dotfiles" = { source = "../pi", mode = "symlink" }
 # Merge the managed keys so Pi can write its own state to settings.json.
@@ -142,8 +146,5 @@ cp "$lock_dir/package-lock.json" package-lock.json
 '''
 
 [tasks.install-helix]
-description = "Build Helix from source and link its config"
-run = [
-  "~/dotfiles/helix/install.sh",
-  "mise -E helix dot apply ~/.config/helix/config.toml ~/.config/helix/languages.toml",
-]
+description = "Build Helix from source"
+run = "~/dotfiles/helix/install.sh"

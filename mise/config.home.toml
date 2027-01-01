@@ -1,0 +1,3 @@
+# Personal Mac apps. Enable with env = ["home"] in miserc.local.toml.
+[bootstrap.packages]
+"brew-cask:calibre" = "latest"

@@ -29,8 +29,8 @@ On Linux, bootstrap installs [Rex Server](https://www.superlogical.com/rex/docs/
 for your account and enables it at boot on systemd hosts. Connect from the Mac
 with `ssh://user@host`. Run `mise run install-rex` to reapply its service setup.
 
-Helix is optional. Run `mise run install-helix` to build it from source and
-link its config.
+Bootstrap links the Helix config files. To install Helix, run
+`mise run install-helix` to build it from source.
 
 ### Optional WireGuard on Linux
 
@@ -66,6 +66,11 @@ Run `mise run update-pi-extensions` to refresh the npm lockfile with a seven-day
 minimum release age. Review the diff, then run
 `mise exec -- npm --prefix ~/dotfiles/pi ci` to install the reviewed versions and
 restart Pi.
+
+### Home Macs
+
+To install Calibre with the optional `home` profile, set `env = ["home"]` in
+`~/.config/mise/miserc.local.toml` and run `mise bootstrap packages apply`.
 
 ### Work machines
 
